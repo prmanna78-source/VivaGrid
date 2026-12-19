@@ -43,12 +43,12 @@ function toError(error: unknown): ApiError {
 
 function timetableOptionLabel(item: TimetableSummary): string {
   if (item.is_live) {
-    return `#${item.number} (live)`;
+    return `Timetable ${item.number}, live`;
   }
   if (item.status === 'published') {
-    return `#${item.number} (published)`;
+    return `Timetable ${item.number}, published`;
   }
-  return `#${item.number} (draft)`;
+  return `Timetable ${item.number}, draft`;
 }
 
 function parseParam(value: string | null): number | null {
@@ -186,8 +186,8 @@ export function ComparePage({ roundId }: { roundId: string }) {
         },
         {
           label: 'Last day',
-          a: compare.a_metrics.last_day ?? '—',
-          b: compare.b_metrics.last_day ?? '—',
+          a: compare.a_metrics.last_day ?? 'None',
+          b: compare.b_metrics.last_day ?? 'None',
           diff: compare.a_metrics.last_day !== compare.b_metrics.last_day,
         },
       ]
@@ -199,7 +199,7 @@ export function ComparePage({ roundId }: { roundId: string }) {
         title="Compare"
         subtitle={
           compare
-            ? `${compare.changes.length} booking${compare.changes.length === 1 ? '' : 's'} differ between #${compare.a} and #${compare.b}`
+            ? `${compare.changes.length} booking${compare.changes.length === 1 ? '' : 's'} differ between Timetable ${compare.a} and Timetable ${compare.b}`
             : undefined
         }
       />
@@ -285,10 +285,10 @@ export function ComparePage({ roundId }: { roundId: string }) {
                       <tr>
                         <th scope="col">Measure</th>
                         <th scope="col" className={styles.numCol}>
-                          #{compare.a}
+                          Timetable {compare.a}
                         </th>
                         <th scope="col" className={styles.numCol}>
-                          #{compare.b}
+                          Timetable {compare.b}
                         </th>
                       </tr>
                     </thead>
@@ -325,7 +325,7 @@ export function ComparePage({ roundId }: { roundId: string }) {
                   {compare.changes.length === 0 ? (
                     <Empty
                       title="No differences"
-                      description={`Timetable #${compare.a} and #${compare.b} have the exact same bookings.`}
+                      description={`Timetable ${compare.a} and Timetable ${compare.b} have the exact same bookings.`}
                     />
                   ) : (
                     <div className={styles.tableWrap}>
@@ -334,8 +334,8 @@ export function ComparePage({ roundId }: { roundId: string }) {
                           <tr>
                             <th scope="col">Student</th>
                             <th scope="col">What changed</th>
-                            <th scope="col">Before (#{compare.a})</th>
-                            <th scope="col">After (#{compare.b})</th>
+                            <th scope="col">Before, Timetable {compare.a}</th>
+                            <th scope="col">After, Timetable {compare.b}</th>
                           </tr>
                         </thead>
                         <tbody>

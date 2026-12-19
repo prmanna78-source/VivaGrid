@@ -34,7 +34,7 @@ function toError(error: unknown): ApiError {
 
 function goalLabel(goal: string | null): string {
   if (!goal) {
-    return '—';
+    return 'None';
   }
   return GOAL_LABELS[goal] ?? goal;
 }
@@ -67,7 +67,7 @@ export function HistoryPage({ roundId }: { roundId: string }) {
       setRestoreTarget(null);
       await Promise.all([timetablesQuery.mutate(), roundQuery.mutate()]);
       push({
-        message: `Restored timetable #${restoreTarget.number} as draft #${created.number}.`,
+        message: `Restored Timetable ${restoreTarget.number} as draft Timetable ${created.number}.`,
       });
       router.push(`/rounds/${roundId}`);
     } catch (error) {
@@ -86,7 +86,7 @@ export function HistoryPage({ roundId }: { roundId: string }) {
         method: 'DELETE',
       });
       await timetablesQuery.mutate();
-      push({ message: `Discarded draft #${number}.` });
+      push({ message: `Discarded draft Timetable ${number}.` });
     } catch (error) {
       setActionError(toError(error));
     } finally {
@@ -103,7 +103,7 @@ export function HistoryPage({ roundId }: { roundId: string }) {
         title="History"
         subtitle={
           timetables.length > 0
-            ? `${timetables.length} timetable${timetables.length === 1 ? '' : 's'}${live ? `, #${live.number} is live` : ''}`
+            ? `${timetables.length} timetable${timetables.length === 1 ? '' : 's'}${live ? `, Timetable ${live.number} is live` : ''}`
             : undefined
         }
       />
@@ -161,7 +161,7 @@ export function HistoryPage({ roundId }: { roundId: string }) {
                       key={item.number}
                       className={item.is_live ? styles.liveRow : undefined}
                     >
-                      <td className={styles.mono}>#{item.number}</td>
+                      <td className={styles.mono}>Timetable {item.number}</td>
                       <td>
                         <div className={styles.statusCell}>
                           {item.is_live ? (
@@ -188,7 +188,7 @@ export function HistoryPage({ roundId }: { roundId: string }) {
                               className={styles.linkAction}
                               href={`/rounds/${roundId}/compare?a=${compareAgainst}&b=${item.number}`}
                             >
-                              Compare with #{compareAgainst}
+                              Compare with Timetable {compareAgainst}
                             </Link>
                           ) : null}
                           {canRestore ? (
@@ -231,7 +231,7 @@ export function HistoryPage({ roundId }: { roundId: string }) {
             setRestoreTarget(null);
           }
         }}
-        title={restoreTarget ? `Restore timetable #${restoreTarget.number} as a draft` : 'Restore timetable'}
+        title={restoreTarget ? `Restore Timetable ${restoreTarget.number} as a draft` : 'Restore timetable'}
         footer={
           <>
             <Button
@@ -254,7 +254,7 @@ export function HistoryPage({ roundId }: { roundId: string }) {
         }
       >
         <p className={styles.dialogCopy}>
-          This creates a new draft from timetable #{restoreTarget?.number} without changing what is live. Vivas that have already started stay as they are in the live timetable.
+          This creates a new draft from Timetable {restoreTarget?.number} without changing what is live. Vivas that have already started stay as they are in the live timetable.
         </p>
       </Dialog>
     </>

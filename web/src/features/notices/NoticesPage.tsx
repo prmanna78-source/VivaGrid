@@ -191,6 +191,7 @@ export function NoticesPage({ roundId }: { roundId: string }) {
   const canSend = !isDemo && !emailNotSetUp && !sending;
   const hasWaiting = (emails?.waiting ?? 0) > 0;
   const hasFailed = (emails?.failed.length ?? 0) > 0;
+  const sendDisabledReason = !hasWaiting && !sending ? 'There are no waiting emails.' : null;
   const percent =
     progress && progress.total > 0
       ? Math.min(100, Math.round(((progress.sent + progress.failed) / progress.total) * 100))
@@ -261,7 +262,7 @@ export function NoticesPage({ roundId }: { roundId: string }) {
                     void runSendLoop(false);
                   }}
                 >
-                  {sending ? 'Sending batch' : hasWaiting ? `Send ${emails.waiting} waiting` : 'Send waiting'}
+                  {sending ? 'Sending batch' : hasWaiting ? `Send ${emails.waiting} waiting emails` : 'Send waiting emails'}
                 </Button>
                 <Button
                   variant="secondary"
@@ -271,8 +272,9 @@ export function NoticesPage({ roundId }: { roundId: string }) {
                     void handleCreateInvitations();
                   }}
                 >
-                  Queue invitations
+                  Write invitations
                 </Button>
+                {sendDisabledReason ? <span className={styles.actionNote}>{sendDisabledReason}</span> : null}
                 {hasFailed ? (
                   <Button
                     variant="secondary"

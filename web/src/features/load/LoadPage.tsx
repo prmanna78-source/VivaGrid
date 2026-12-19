@@ -25,12 +25,12 @@ function toError(error: unknown): ApiError {
 
 function timetableOptionLabel(item: TimetableSummary): string {
   if (item.is_live) {
-    return `#${item.number} (live)`;
+    return `Timetable ${item.number}, live`;
   }
   if (item.status === 'published') {
-    return `#${item.number} (published)`;
+    return `Timetable ${item.number}, published`;
   }
-  return `#${item.number} (draft)`;
+  return `Timetable ${item.number}, draft`;
 }
 
 export function LoadPage({ roundId }: { roundId: string }) {
@@ -165,7 +165,7 @@ export function LoadPage({ roundId }: { roundId: string }) {
         title="Load"
         subtitle={
           timetable
-            ? `Timetable #${timetable.number}, ${examiners.length} active examiner${examiners.length === 1 ? '' : 's'}`
+            ? `Timetable ${timetable.number}, ${examiners.length} active examiner${examiners.length === 1 ? '' : 's'}`
             : undefined
         }
       />
@@ -295,7 +295,7 @@ export function LoadPage({ roundId }: { roundId: string }) {
                             <td className={styles.subtle}>
                               {row.examiner.subjects.length > 0
                                 ? row.examiner.subjects.join(', ')
-                                : '—'}
+                                : 'None'}
                             </td>
                             <td className={styles.numCol}>{row.limit}</td>
                             {days.map((day) => {
@@ -317,7 +317,7 @@ export function LoadPage({ roundId }: { roundId: string }) {
                                       : undefined
                                   }
                                 >
-                                  {count === 0 ? '—' : isOver ? `${count} (over)` : count}
+                                  {count === 0 ? '0' : isOver ? `${count} (over)` : count}
                                 </td>
                               );
                             })}

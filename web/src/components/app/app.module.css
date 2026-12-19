@@ -216,7 +216,6 @@
 }
 
 .sheet {
-  flex: 1;
   background-color: var(--sheet);
   border: 1px solid var(--rule);
   border-radius: var(--r-sheet);
@@ -300,7 +299,20 @@
 
 @media (max-width: 960px) {
   .headerInner {
+    gap: 12px;
     padding: 0 12px;
+  }
+
+  .roundSwitchWrap {
+    flex: 1 1 0;
+  }
+
+  .roundButton {
+    max-width: 100%;
+  }
+
+  .right {
+    flex-shrink: 0;
   }
 
   .nav {
