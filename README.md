@@ -127,3 +127,7 @@ On pushes to `main` and pull requests, [ci.yml](.github/workflows/ci.yml) runs t
 ## Contributing
 
 Read [GLOSSARY.md](GLOSSARY.md) first so the domain terms stay consistent across the code and UI. Branch from `main`, run the backend and web checks above (and `npm run api:types` in `web/` if you changed any API endpoint or schema), and open a pull request. You can browse or file issues at https://github.com/prmanna78-source/VivaGrid/issues.
+
+## License
+
+[MIT](LICENSE)
