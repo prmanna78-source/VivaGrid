@@ -56,7 +56,7 @@
 .actionsCell {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   border-left: 1px solid var(--rule);
   padding-left: 24px;
 }
@@ -133,7 +133,7 @@
   }
 
   .mobileLink {
-    padding: 10px 0;
+    padding: 12px 0;
     border-bottom: 1px solid var(--rule);
     font-size: 1rem;
     font-weight: 500;
@@ -144,8 +144,8 @@
   .mobileActions {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding-top: 6px;
+    gap: 12px;
+    padding-top: 8px;
   }
 }
 
@@ -183,7 +183,7 @@
 
 .footerColTitle {
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 500;
   color: color-mix(in srgb, var(--sheet) 64%, transparent);
   margin-bottom: 12px;
 }
@@ -194,7 +194,7 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .footerLink {

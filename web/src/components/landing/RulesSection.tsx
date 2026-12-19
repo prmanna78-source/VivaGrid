@@ -1,14 +1,14 @@
 import styles from './landing.module.css';
 
 const RULES = [
-  'One viva per student.',
-  'Two different examiners per viva.',
-  'No student, examiner or room in two places in one slot.',
-  'The guide never examines their own student.',
-  'Everyone and the room is available in that slot.',
-  'No examiner is over their daily limit.',
-  "At least one examiner covers the student's subject, unless switched off.",
-  'Only active people and rooms are used.',
+  'One viva per student',
+  'Two different examiners per viva',
+  'No student, examiner or room in two places in one slot',
+  'The guide never examines their own student',
+  'Everyone and the room is available in that slot',
+  'No examiner is over their daily limit',
+  "At least one examiner covers the student's subject, unless switched off",
+  'Only active people and rooms are used',
 ];
 
 export function RulesSection() {
@@ -23,14 +23,13 @@ export function RulesSection() {
           </p>
         </div>
 
-        <ol className={styles.rulesGridList}>
-          {RULES.map((rule, idx) => (
+        <ul className={styles.rulesGridList}>
+          {RULES.map((rule) => (
             <li key={rule} className={styles.ruleGridItem}>
-              <span className={styles.ruleNum}>0{idx + 1}</span>
               <span className={styles.ruleText}>{rule}</span>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );

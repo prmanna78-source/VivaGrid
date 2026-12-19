@@ -31,11 +31,11 @@ export function ReasonsSection() {
           Why someone has no slot
         </h2>
 
-        <dl className={styles.reasonsFactsRow}>
+        <dl className={styles.reasonsList}>
           {REASONS.map((item) => (
-            <div key={item.title} className={styles.reasonsFactCell}>
-              <dt className={styles.reasonsFactLabel}>{item.title}</dt>
-              <dd className={styles.reasonsFactValue}>{item.detail}</dd>
+            <div key={item.title} className={styles.reasonsRow}>
+              <dt className={styles.reasonsTitle}>{item.title}</dt>
+              <dd className={styles.reasonsDetail}>{item.detail}</dd>
             </div>
           ))}
         </dl>

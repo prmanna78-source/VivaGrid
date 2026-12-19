@@ -47,8 +47,8 @@ export function HeroSection() {
             <span className={styles.headlineLineTwo}>that hold up.</span>
           </h1>
           <p className={styles.lead}>
-            VivaGrid places every student with two examiners and a room, explains anyone it cannot
-            place, and repairs the timetable by moving as few bookings as it can.
+            VivaGrid gives every student a slot, two examiners and a room. If someone can&apos;t be
+            placed, it tells you why. If someone drops out, it moves as few bookings as it can.
           </p>
           <div className={styles.heroActions}>
             <DemoButton size="large" inlineStatus />
