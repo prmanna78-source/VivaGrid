@@ -1,0 +1,43 @@
+[project]
+name = "vivagrid"
+version = "0.1.0"
+description = "Schedules project vivas and repairs the timetable when plans change."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "alembic>=1.20.1",
+    "argon2-cffi>=25.1.0",
+    "fastapi>=0.168.3",
+    "icalendar>=7.3.3",
+    "ortools>=9.15.6755",
+    "psycopg[binary]>=3",
+    "python-multipart>=0.0.37",
+    "sqlalchemy>=2",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "BLE", "RET", "PT", "DTZ"]
+
+[tool.pyright]
+include = ["main.py", "vivagrid", "tests", "scripts", "migrations"]
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "uvicorn>=0.58.0",
+]
