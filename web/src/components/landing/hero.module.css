@@ -9,10 +9,10 @@
   position: relative;
   max-width: var(--measure);
   margin: 0 auto;
-  padding: 16px var(--gutter) 20px;
+  padding: 14px 16px 14px var(--gutter);
   display: grid;
-  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
-  gap: 20px;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 24px;
   align-items: center;
   min-height: calc(100vh - var(--header-h));
 }
@@ -29,7 +29,7 @@
 
 .headline {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 6.7vw, 7.25rem);
+  font-size: clamp(2.75rem, 6.25vw, 7.25rem);
   font-weight: 600;
   line-height: 0.94;
   letter-spacing: -0.045em;
@@ -49,12 +49,13 @@
 }
 
 .lead {
-  max-width: 34ch;
+  max-width: 36ch;
   font-family: var(--font-ui);
-  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
   line-height: 1.44;
   color: var(--ink-soft);
-  text-wrap: pretty;
+  text-align: justify;
+  text-align-last: left;
 }
 
 .heroActions {
@@ -70,44 +71,11 @@
   position: relative;
   z-index: 2;
   min-width: 0;
-  height: calc(100vh - var(--header-h) - 24px);
-  min-height: 460px;
+  height: calc(100vh - var(--header-h) - 28px);
+  min-height: 480px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-}
-
-.pauseButton {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
-.pauseButton:focus-visible {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 10;
-  width: auto;
-  height: auto;
-  margin: 0;
-  padding: 8px 12px;
-  overflow: visible;
-  clip-path: none;
-  border: 1px solid var(--ink);
-  border-radius: var(--r-control);
-  background-color: var(--sheet);
-  color: var(--ink);
-  font-family: var(--font-ui);
-  font-size: 0.875rem;
-  font-weight: 600;
-  box-shadow: var(--float);
+  align-items: stretch;
 }
 
 .stageViewport {
@@ -124,7 +92,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 740px;
+  width: 920px;
   padding: 18px 20px 20px;
   background-color: var(--sheet);
   border: 1px solid var(--rule-strong);
@@ -132,24 +100,25 @@
   box-shadow: 0 18px 34px -10px color-mix(in srgb, var(--ink) 20%, transparent);
   transform-origin: center center;
   transform-style: preserve-3d;
+  user-select: none;
   transform: translate(
       calc(-50% + var(--board-ox, 0px)),
       calc(-50% + var(--board-oy, 0px))
     )
-    scale(var(--board-scale, 0.82))
-    rotateX(40deg)
-    rotateZ(-11deg);
+    scale(var(--board-scale, 0.9))
+    rotateX(30deg)
+    rotateZ(-6deg);
 }
 
 .boardHeader {
   display: grid;
-  grid-template-columns: 56px repeat(3, 1fr);
+  grid-template-columns: 60px repeat(3, 1fr);
   gap: 10px;
   padding-bottom: 12px;
-  margin-bottom: 42px;
+  margin-bottom: 36px;
   border-bottom: 1px solid var(--rule);
   font-family: var(--font-data);
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink-soft);
@@ -163,8 +132,17 @@
 
 .boardRooms {
   display: grid;
-  grid-template-columns: 56px repeat(3, 1fr);
+  grid-template-columns: 60px repeat(3, 1fr);
   gap: 10px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+/* Blocks live in an overlay at (0, 0) of boardGridWrap and position via --bx/--by */
+
+.blocksLayer {
+  position: absolute;
+  inset: 0;
   transform-style: preserve-3d;
   pointer-events: none;
 }
@@ -175,7 +153,7 @@
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: 56px repeat(3, 1fr);
+  grid-template-columns: 60px repeat(3, 1fr);
   gap: 10px;
   transform: translateZ(26px);
   pointer-events: auto;
@@ -187,14 +165,32 @@
 
 .hitCellWrap {
   position: relative;
-  height: 74px;
+  height: 98px;
 }
 
 .hitCell {
   position: absolute;
   inset: -5px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-cell);
   background: transparent;
   pointer-events: auto;
+  cursor: default;
+}
+
+.hitCellOccupied {
+  cursor: grab;
+}
+
+.hitLayerDragging .hitCell,
+.hitLayerDragging .hitCellOccupied {
+  cursor: grabbing;
+}
+
+.hitCell:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
 }
 
 .boardRow {
@@ -206,9 +202,9 @@
   align-items: center;
   justify-content: flex-end;
   padding-right: 8px;
-  height: 74px;
+  height: 98px;
   font-family: var(--font-data);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
@@ -216,7 +212,7 @@
 
 .slotSocket {
   position: relative;
-  height: 74px;
+  height: 98px;
   border: 1px solid var(--rule);
   border-radius: var(--r-cell);
   background-color: color-mix(in srgb, var(--ink) 3%, transparent);
@@ -224,32 +220,20 @@
   pointer-events: none;
 }
 
-.slotSocketDotted {
+.slotSocketDrop {
   border: 1.5px dashed var(--ink);
   background-color: color-mix(in srgb, var(--marker) 18%, transparent);
 }
 
-.socketNote {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 8px;
-  font-family: var(--font-data);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--ink-soft);
-  text-decoration: line-through;
-}
-
-/* Visible blocks have pointer-events: none everywhere */
-
 .blockSlotTransform {
   position: absolute;
-  inset: 1px;
+  top: 1px;
+  left: 1px;
+  width: calc(var(--cell-w, 260px) - 2px);
+  height: calc(var(--cell-h, 98px) - 2px);
   transform-style: preserve-3d;
-  transform: translate3d(var(--move-x, 0px), var(--move-y, 0px), var(--move-z, 0px));
+  transform: translate3d(var(--bx, 0px), var(--by, 0px), 0);
+  will-change: transform;
   pointer-events: none;
 }
 
@@ -258,11 +242,11 @@
   inset: 2px;
   border-radius: var(--r-cell);
   background-color: color-mix(in srgb, var(--ink) 26%, transparent);
-  box-shadow: 0 0 18px 8px color-mix(in srgb, var(--ink) 20%, transparent);
+  box-shadow: 0 0 20px 10px color-mix(in srgb, var(--ink) 22%, transparent);
   opacity: var(--shadow-alpha, 0);
   transform: translate3d(
-    calc(var(--raise, 0px) * 0.22),
-    calc(var(--raise, 0px) * 0.32),
+    calc(var(--lift-gap, 0px) * 0.25),
+    calc(var(--lift-gap, 0px) * 0.36),
     0.5px
   );
   pointer-events: none;
@@ -272,7 +256,9 @@
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transform: translate3d(0, 0, var(--raise, 0px));
+  transform: translate3d(0, 0, var(--lift-gap, 0px))
+    rotateX(var(--lean-x, 0deg))
+    rotateY(var(--lean-y, 0deg));
   will-change: transform;
   pointer-events: none;
 }
@@ -283,12 +269,12 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2px;
-  padding: 6px 10px;
-  background-color: color-mix(in srgb, var(--marker) var(--orange-pct, 0%), var(--block-top));
+  gap: 3px;
+  padding: 8px 12px;
+  background-color: var(--block-top);
   border: 1px solid var(--ink);
   border-radius: var(--r-cell);
-  transform: translateZ(26px);
+  transform: translateZ(calc(26px + var(--wall-extra, 0px)));
   backface-visibility: hidden;
   pointer-events: none;
 }
@@ -299,12 +285,12 @@
   right: 0;
   bottom: 0;
   height: 26px;
-  background-color: color-mix(in srgb, var(--marker-front) var(--orange-pct, 0%), var(--block-front));
+  background-color: var(--block-front);
   border-left: 1px solid var(--ink);
   border-right: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
   transform-origin: bottom center;
-  transform: rotateX(-90deg);
+  transform: rotateX(-90deg) scaleY(var(--wall-scale, 1));
   pointer-events: none;
 }
 
@@ -314,12 +300,12 @@
   left: 0;
   bottom: 0;
   width: 26px;
-  background-color: color-mix(in srgb, var(--marker-left) var(--orange-pct, 0%), var(--block-left));
+  background-color: var(--block-left);
   border-top: 1px solid var(--ink);
   border-left: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
   transform-origin: left center;
-  transform: rotateY(-90deg);
+  transform: rotateY(-90deg) scaleX(var(--wall-scale, 1));
   pointer-events: none;
 }
 
@@ -329,12 +315,12 @@
   right: 0;
   bottom: 0;
   width: 26px;
-  background-color: color-mix(in srgb, var(--marker-right) var(--orange-pct, 0%), var(--block-right));
+  background-color: var(--block-right);
   border-top: 1px solid var(--ink);
   border-right: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
   transform-origin: right center;
-  transform: rotateY(90deg);
+  transform: rotateY(90deg) scaleX(var(--wall-scale, 1));
   pointer-events: none;
 }
 
@@ -344,18 +330,18 @@
   left: 0;
   right: 0;
   height: 26px;
-  background-color: color-mix(in srgb, var(--marker-back) var(--orange-pct, 0%), var(--block-back));
+  background-color: var(--block-back);
   border-top: 1px solid var(--ink);
   border-left: 1px solid var(--ink);
   border-right: 1px solid var(--ink);
   transform-origin: top center;
-  transform: rotateX(90deg);
+  transform: rotateX(90deg) scaleY(var(--wall-scale, 1));
   pointer-events: none;
 }
 
 .blockStudent {
   font-family: var(--font-data);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.15;
@@ -368,7 +354,7 @@
 
 .blockExaminers {
   font-family: var(--font-data);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.15;
@@ -378,10 +364,6 @@
   text-overflow: ellipsis;
 }
 
-.blockMoved .blockExaminers {
-  color: var(--ink);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .blockRaiseWrap {
     transform: none;
@@ -389,6 +371,10 @@
 
   .blockShadow {
     opacity: 0;
+  }
+
+  .blockReducedHover .blockFaceTop {
+    background-color: var(--marker-wash);
   }
 }
 
@@ -416,7 +402,50 @@
 
   .stageViewport {
     flex: none;
-    height: var(--mobile-stage-h, 420px);
+    height: var(--mobile-stage-h, 340px);
     overflow: hidden;
+  }
+}
+
+@media (max-width: 640px) {
+  .boardPlane {
+    width: 470px;
+    padding: 12px 14px 14px;
+  }
+
+  .boardHeader {
+    grid-template-columns: 44px repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 24px;
+    font-size: 0.9375rem;
+  }
+
+  .boardRooms,
+  .hitLayer {
+    grid-template-columns: 44px repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .hitCellWrap,
+  .slotLabel,
+  .slotSocket {
+    height: 76px;
+  }
+
+  .slotLabel {
+    font-size: 0.875rem;
+    padding-right: 4px;
+  }
+
+  .blockFaceTop {
+    padding: 5px 8px;
+  }
+
+  .blockStudent {
+    font-size: 1rem;
+  }
+
+  .blockExaminers {
+    font-size: 0.875rem;
   }
 }
