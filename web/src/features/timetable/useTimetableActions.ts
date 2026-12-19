@@ -117,7 +117,7 @@ export function useTimetableActions({
         return;
       }
       pushToast({
-        message: 'Something went wrong while talking to the server.',
+        message: 'The server did not complete that action. Try again.',
         tone: 'correction',
       });
     },
@@ -148,7 +148,7 @@ export function useTimetableActions({
         ? 'Proven best.'
         : 'Best found in time.';
       pushToast({
-        message: `Generated Timetable ${created.number}. ${created.metrics.scheduled} of ${activeStudentsCount} placed. ${statusText}`,
+        message: `Timetable ${created.number} is ready. ${created.metrics.scheduled} of ${activeStudentsCount} students placed. ${statusText}`,
       });
     } catch (error) {
       handleApiFailure(error);
@@ -178,7 +178,7 @@ export function useTimetableActions({
       await mutate(apiKeys.timetables(roundId));
       await mutate(apiKeys.timetable(roundId, created.number), created, false);
       pushToast({
-        message: `Repair preview ready in Timetable ${created.number}. ${created.moves.length} ${created.moves.length === 1 ? 'booking moves' : 'bookings move'}.`,
+        message: `Repair preview is ready in Timetable ${created.number}. ${created.moves.length} ${created.moves.length === 1 ? 'booking moves' : 'bookings move'}.`,
       });
     } catch (error) {
       handleApiFailure(error);
@@ -225,7 +225,7 @@ export function useTimetableActions({
         mutate(apiKeys.conflicts(roundId)),
       ]);
       pushToast({
-        message: `Published Timetable ${published.number}. Notices are waiting to send.`,
+        message: `Timetable ${published.number} is published. Notices are ready to send.`,
       });
     } catch (error) {
       handleApiFailure(error);
@@ -247,7 +247,7 @@ export function useTimetableActions({
       if (options.length === 0) {
         setPlacingStudentId(null);
         pushToast({
-          message: 'No valid slot and room pair is free for this student.',
+          message: 'There is no open slot and room for this student.',
         });
       } else {
         onAnnounce(

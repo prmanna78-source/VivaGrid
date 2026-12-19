@@ -211,7 +211,7 @@ export function ComparePage({ roundId }: { roundId: string }) {
         {!loading && !loadError && timetables.length < 2 ? (
           <Empty
             title="Need at least two timetables to compare"
-            description="Generate or repair a timetable so there are two saved timetables to compare side by side."
+            description="Generate or repair a timetable first. You need two saved timetables to compare."
           />
         ) : null}
 
@@ -270,7 +270,7 @@ export function ComparePage({ roundId }: { roundId: string }) {
             {selectedA !== null && selectedB !== null && selectedA === selectedB ? (
               <Empty
                 title="Choose two different timetables"
-                description="Pick a different Before or After timetable to see what changed."
+                description="Choose a different timetable for Before or After to see the changes."
               />
             ) : null}
 
@@ -325,7 +325,7 @@ export function ComparePage({ roundId }: { roundId: string }) {
                   {compare.changes.length === 0 ? (
                     <Empty
                       title="No differences"
-                      description={`Timetable ${compare.a} and Timetable ${compare.b} have the exact same bookings.`}
+                      description={`Timetable ${compare.a} and Timetable ${compare.b} have the same bookings.`}
                     />
                   ) : (
                     <div className={styles.tableWrap}>

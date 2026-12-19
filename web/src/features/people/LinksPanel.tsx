@@ -120,8 +120,8 @@ export function LinksPanel({ roundId, search }: LinksPanelProps) {
         <Waiting label="Loading private links." />
       ) : filtered.length === 0 ? (
         <Empty
-          title="No private links to show."
-          description="Add active students or examiners to generate their private links."
+          title="No private links yet"
+          description="Add an active student or examiner to create a private link."
         />
       ) : (
         <div className={styles.tableWrap}>
@@ -222,8 +222,8 @@ export function LinksPanel({ roundId, search }: LinksPanelProps) {
       >
         <ErrorNote error={toErrorLike(actionError)} />
         <p>
-          Replace the private link for <strong>{revokingTarget?.name}</strong>? Their previous link
-          will stop working immediately.
+          Replace the private link for <strong>{revokingTarget?.name}</strong>? The old link will
+          stop working immediately.
         </p>
       </Dialog>
     </div>

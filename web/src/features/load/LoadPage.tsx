@@ -177,7 +177,7 @@ export function LoadPage({ roundId }: { roundId: string }) {
         {!loading && !loadError && timetables.length === 0 ? (
           <Empty
             title="No timetables yet"
-            description="Generate a timetable first to see how many vivas each examiner has per day."
+            description="Generate a timetable first to see each examiner's vivas by day."
           />
         ) : null}
 
@@ -236,7 +236,7 @@ export function LoadPage({ roundId }: { roundId: string }) {
                 {rows.length === 0 ? (
                   <Empty
                     title="No active examiners"
-                    description="Add examiners on the People page to see their workload."
+                    description="Add examiners on the People page to see their vivas."
                   />
                 ) : (
                   <div className={styles.tableWrap}>

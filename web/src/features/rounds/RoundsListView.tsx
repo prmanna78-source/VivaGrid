@@ -40,7 +40,7 @@ export function RoundsListView() {
       router.push('/');
       router.refresh();
     } catch {
-      toast.push({ message: 'Could not sign out. Try again.', tone: 'correction' });
+      toast.push({ message: 'Could not sign out. Please try again.', tone: 'correction' });
       setSigningOut(false);
     }
   }
@@ -66,7 +66,7 @@ export function RoundsListView() {
               <h1 className={styles.title}>Rounds</h1>
               {rounds ? (
                 <span className={styles.subtitle}>
-                  {rounds.length} {rounds.length === 1 ? 'round' : 'rounds'} visible
+                  {rounds.length} {rounds.length === 1 ? 'round' : 'rounds'}
                 </span>
               ) : null}
             </div>
@@ -106,7 +106,7 @@ export function RoundsListView() {
           ) : isAuthError ? (
             <Empty
               title="Sign in to view rounds"
-              description="Open your coordinator account or start a demo round from the home page."
+              description="Sign in as coordinator, or start a demo round from the home page."
               actions={
                 <>
                   <Link href="/sign-in" className={styles.roundLink}>
@@ -125,7 +125,7 @@ export function RoundsListView() {
           ) : !rounds || rounds.length === 0 ? (
             <Empty
               title="No rounds yet"
-              description="Create a round with dates, daily hours and viva length to get started."
+              description="Set the dates, daily hours, and viva length for your first round."
             />
           ) : (
             <div className={styles.tableWrap}>

@@ -16,9 +16,9 @@ export function RulesSection() {
     <section id="rules" className={styles.sectionSheet}>
       <div className={styles.sectionInner}>
         <div className={styles.sectionHead}>
-          <h2 className={styles.sectionTitle}>Eight hard rules, checked everywhere.</h2>
+          <h2 className={styles.sectionTitle}>Eight rules checked every time</h2>
           <p className={styles.sectionLead}>
-            One check runs after every solve, manual edit and restore, and the database refuses
+            These are checked after every solve, hand edit and restore. The database also refuses
             double bookings.
           </p>
         </div>

@@ -5,10 +5,9 @@ export function StudentPreviewSection() {
     <section id="student-view" className={styles.studentSection}>
       <div className={styles.studentInner}>
         <div className={styles.studentCopyCol}>
-          <h2 className={styles.sectionTitle}>What a student sees.</h2>
+          <h2 className={styles.sectionTitle}>What a student sees</h2>
           <p className={styles.sectionLead}>
-            Students and examiners open their own page from a private link, with no password or
-            account.
+            Students and examiners open their own page from a private link. There’s no account or password.
           </p>
         </div>
 

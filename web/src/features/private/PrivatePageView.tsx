@@ -90,7 +90,7 @@ export function PrivatePageView() {
           setLoadError(error);
         } else {
           setLoadError(
-            new ApiError(0, 'LOAD_FAILED', 'Could not load this page. Try again.'),
+            new ApiError(0, 'LOAD_FAILED', 'This page could not be loaded. Try again.'),
           );
         }
         setResolvedToken(token);
@@ -149,7 +149,7 @@ export function PrivatePageView() {
       window.setTimeout(() => setCopiedCalendar(false), 2500);
     } catch {
       toast.push({
-        message: 'Could not copy automatically. Copy the link from your browser.',
+        message: 'The link could not be copied. Copy it from your browser instead.',
         tone: 'correction',
       });
     }
@@ -175,7 +175,7 @@ export function PrivatePageView() {
         setAvailabilityError(error);
       } else {
         setAvailabilityError(
-          new ApiError(0, 'SAVE_FAILED', 'Could not save your availability. Try again.'),
+          new ApiError(0, 'SAVE_FAILED', 'Your availability could not be saved. Try again.'),
         );
       }
     } finally {
@@ -205,7 +205,7 @@ export function PrivatePageView() {
         setRequestError(error);
       } else {
         setRequestError(
-          new ApiError(0, 'REQUEST_FAILED', 'Could not send your request. Try again.'),
+          new ApiError(0, 'REQUEST_FAILED', 'Your request could not be sent. Try again.'),
         );
       }
     } finally {
@@ -285,7 +285,7 @@ export function PrivatePageView() {
             </Link>
           </header>
           <div className={styles.stateBlock}>
-            <ErrorNote error={loadError ?? { message: 'Could not load this page.' }} />
+            <ErrorNote error={loadError ?? { message: 'This page could not be loaded.' }} />
           </div>
         </div>
       </main>

@@ -19,18 +19,18 @@ const STEPS: Array<RepairStep> = [
   },
   {
     id: 1,
-    title: 'An examiner drops out',
-    copy: 'One examiner removes an afternoon slot, leaving two bookings in conflict.',
+    title: 'An examiner is away',
+    copy: 'They can’t make it any more, and two bookings were counting on them.',
   },
   {
     id: 2,
-    title: 'Only the affected vivas move',
-    copy: 'The repair moves those two bookings while the rest stay put.',
+    title: 'Only two bookings move',
+    copy: 'Those two get a new slot. Everyone else keeps theirs.',
   },
   {
     id: 3,
-    title: 'Only those people are told',
-    copy: 'Publishing creates notices only for the people whose booking changed.',
+    title: 'Only they get a notice',
+    copy: 'When you publish, notices are written only for people whose booking changed.',
   },
 ];
 
@@ -256,9 +256,9 @@ export function RepairScrollSection() {
       <div className={styles.repairMobile}>
         <div className={styles.sectionInner}>
           <div className={styles.repairMobileHead}>
-            <h2 className={styles.sectionTitle}>Repair</h2>
+            <h2 className={styles.sectionTitle}>Repair a timetable</h2>
             <p className={styles.sectionLead}>
-              Only affected bookings move when availability changes.
+              Mark someone as away, and only the bookings that clash will move.
             </p>
           </div>
 

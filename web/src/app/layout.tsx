@@ -7,7 +7,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   description:
-    'VivaGrid places every student with two examiners and a room, explains anyone it cannot place, and repairs the timetable by moving as few bookings as it can.',
+    'VivaGrid builds a project viva timetable from everyone’s free slots. When someone drops out, it fixes the timetable by moving as few bookings as it can.',
   title: 'VivaGrid',
   other: {
     'darkreader-lock': 'true',

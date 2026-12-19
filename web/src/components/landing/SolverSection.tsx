@@ -17,15 +17,15 @@ const BENCHMARK: Array<BenchmarkRow> = [
 const GOALS = [
   {
     name: 'Fairest',
-    desc: 'Each extra viva for an examiner costs more than the last, spreading load evenly across the department.',
+    desc: 'The more vivas an examiner has, the more the next one costs. So no one ends up with most of the work.',
   },
   {
     name: 'Fewest examiner days',
-    desc: 'Examiners come in on as few days as possible, with fairness breaking ties.',
+    desc: 'Examiners come in on as few days as possible. If two timetables tie, the fairer one wins.',
   },
   {
     name: 'Finish earliest',
-    desc: 'Vivas sit as early in the round as possible, with fairness breaking ties.',
+    desc: 'Vivas go as early in the round as they can. If two timetables tie, the fairer one wins.',
   },
 ];
 
@@ -34,10 +34,10 @@ export function SolverSection() {
     <section id="solver" className={styles.section}>
       <div className={styles.sectionInner}>
         <div className={styles.solverTop}>
-          <h2 className={styles.sectionTitle}>Ten-second solver.</h2>
+          <h2 className={styles.sectionTitle}>It gets 10 seconds to solve</h2>
           <p className={styles.sectionLead}>
-            OR-Tools CP-SAT places as many students as possible first, then optimises for one goal
-            within 10 seconds across up to 150 students, 40 examiners, 10 rooms and 100 slots.
+            The CP-SAT solver places as many students as possible first, then works on one goal
+            within 10 seconds. It handles up to 150 students, 40 examiners, 10 rooms and 100 slots.
           </p>
         </div>
 

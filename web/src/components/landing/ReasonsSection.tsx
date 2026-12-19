@@ -3,23 +3,23 @@ import styles from './landing.module.css';
 const REASONS = [
   {
     title: 'No availability',
-    detail: 'The student has not entered any free slots.',
+    detail: 'The student hasn’t said when they’re free.',
   },
   {
     title: 'No suitable examiner',
-    detail: 'No active examiner besides the guide covers the subject.',
+    detail: 'Only the student’s own guide covers the subject, or nobody does.',
   },
   {
     title: 'No shared free time',
-    detail: 'Two suitable examiners are never free when the student is.',
+    detail: 'No slot works for the student and two suitable examiners.',
   },
   {
     title: 'No room',
-    detail: 'Examiners and the student are free, but no room is open then.',
+    detail: 'Everyone is free at the same time, but no room is open then.',
   },
   {
     title: 'Daily limits reached',
-    detail: 'Suitable examiners have reached their daily limit.',
+    detail: 'The examiners who could take it are full on those days.',
   },
 ];
 
@@ -28,7 +28,7 @@ export function ReasonsSection() {
     <section id="reasons" className={styles.sectionInk}>
       <div className={styles.reasonsInner}>
         <h2 className={styles.reasonsDisplay}>
-          If a student can&apos;t be placed, you see why.
+          Why someone has no slot
         </h2>
 
         <dl className={styles.reasonsFactsRow}>

@@ -150,7 +150,7 @@ export function TimetableWorkspace({ roundId }: TimetableWorkspaceProps) {
             error={
               isApiErrorLike(initialError)
                 ? initialError
-                : { message: 'Could not load this round.' }
+                : { message: 'This round could not be loaded.' }
             }
           />
         </div>
@@ -167,8 +167,8 @@ export function TimetableWorkspace({ roundId }: TimetableWorkspaceProps) {
     return (
       <div className={styles.sheet}>
         <Empty
-          title="No people yet."
-          description="Import a CSV or add students, examiners and rooms one at a time."
+          title="No people or rooms yet"
+          description="Import a CSV, or add students, examiners, and rooms one at a time."
           actions={
             <Link href={`/rounds/${roundId}/people`}>
               <Button variant="primary">Open people and rooms</Button>
@@ -234,8 +234,8 @@ export function TimetableWorkspace({ roundId }: TimetableWorkspaceProps) {
 
       {!timetable ? (
         <Empty
-          title="No timetable yet."
-          description="Generate a timetable to place students with examiners and rooms."
+          title="No timetable yet"
+          description="Generate a timetable to give students a slot, two examiners, and a room."
           actions={
             <Button
               variant="primary"

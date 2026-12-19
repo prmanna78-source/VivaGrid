@@ -116,7 +116,7 @@ export function HistoryPage({ roundId }: { roundId: string }) {
         {!loading && !loadError && timetables.length === 0 ? (
           <Empty
             title="No timetables yet"
-            description="Generate a timetable from the main Timetable page to see its history here."
+            description="Generate a timetable on the Timetable page to start the history."
             actions={
               <Link className={styles.linkAction} href={`/rounds/${roundId}`}>
                 Go to timetable
@@ -254,7 +254,7 @@ export function HistoryPage({ roundId }: { roundId: string }) {
         }
       >
         <p className={styles.dialogCopy}>
-          This creates a new draft from Timetable {restoreTarget?.number} without changing what is live. Vivas that have already started stay as they are in the live timetable.
+          This makes a new draft from Timetable {restoreTarget?.number}. The live timetable doesn’t change, and vivas that have already started stay where they are.
         </p>
       </Dialog>
     </>

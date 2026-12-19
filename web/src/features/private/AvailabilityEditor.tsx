@@ -93,7 +93,7 @@ export function AvailabilityEditor({
       ) : null}
 
       {slots.length === 0 ? (
-        <p className={styles.mutedText}>No slots have been set up for this round yet.</p>
+        <p className={styles.mutedText}>This round does not have any slots yet.</p>
       ) : (
         <>
           <div className={styles.availabilityLegend} aria-label="Availability key">

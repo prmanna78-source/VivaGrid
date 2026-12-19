@@ -100,7 +100,7 @@ function toApiError(response: Response, payload: ErrorPayload | null): ApiError 
   return new ApiError(
     response.status,
     readString(payload?.code) ?? 'REQUEST_FAILED',
-    readString(payload?.message) ?? 'The server returned an unreadable response.',
+    readString(payload?.message) ?? 'The VivaGrid server didn’t answer properly. Try again in a minute.',
     readFields(payload?.fields),
     requestId,
   );
@@ -168,7 +168,7 @@ export async function api<T = unknown>(
     throw new ApiError(
       response.status,
       'INVALID_RESPONSE',
-      'The server returned an unreadable response.',
+      'The VivaGrid server didn’t answer properly. Try again in a minute.',
       null,
       response.headers.get('X-Request-ID'),
     );

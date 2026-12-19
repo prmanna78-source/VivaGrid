@@ -9,9 +9,9 @@ import { DemoButton } from './DemoButton';
 import styles from './site.module.css';
 
 const NAV_ITEMS = [
-  { href: '#repair', label: 'How it repairs' },
-  { href: '#rules', label: 'Rules' },
-  { href: '#solver', label: 'Solver' },
+  { href: '/#repair', label: 'How it repairs' },
+  { href: '/#rules', label: 'Rules' },
+  { href: '/#solver', label: 'Solver' },
   { href: 'https://github.com/pushpam2404/VivaGrid', label: 'Source', external: true },
 ];
 

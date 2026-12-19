@@ -47,27 +47,27 @@ export function SiteFooter() {
             <p className={styles.footerColTitle}>Sections</p>
             <ul className={styles.footerList}>
               <li>
-                <a href="#repair" className={styles.footerLink}>
+                <a href="/#repair" className={styles.footerLink}>
                   How it repairs
                 </a>
               </li>
               <li>
-                <a href="#reasons" className={styles.footerLink}>
+                <a href="/#reasons" className={styles.footerLink}>
                   Reasons
                 </a>
               </li>
               <li>
-                <a href="#rules" className={styles.footerLink}>
+                <a href="/#rules" className={styles.footerLink}>
                   Rules
                 </a>
               </li>
               <li>
-                <a href="#solver" className={styles.footerLink}>
+                <a href="/#solver" className={styles.footerLink}>
                   Solver
                 </a>
               </li>
               <li>
-                <a href="#student-view" className={styles.footerLink}>
+                <a href="/#student-view" className={styles.footerLink}>
                   Private page
                 </a>
               </li>
