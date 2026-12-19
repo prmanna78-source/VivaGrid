@@ -1,0 +1,723 @@
+.section {
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--desk);
+}
+
+.sectionSheet {
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--sheet);
+}
+
+.sectionInner {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 88px var(--gutter);
+}
+
+.sectionHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 24px 48px;
+  align-items: end;
+  margin-bottom: 48px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6vw, 5.25rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.sectionLead {
+  max-width: 52ch;
+  font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* Section 2: Scroll Repair Scene */
+
+.repairLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.repairSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.repairStepBtn {
+  width: 100%;
+  text-align: left;
+  padding: 20px 20px 22px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid transparent;
+  background-color: var(--sheet);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.repairStepBtn:hover {
+  border-color: var(--rule-strong);
+}
+
+.repairStepActive {
+  border-color: var(--rule-strong);
+  border-left-color: var(--ink);
+}
+
+.repairStepNum {
+  font-family: var(--font-data);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.repairStepTitle {
+  font-family: var(--font-data);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.repairStepCopy {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.repairPinnedWrap {
+  position: sticky;
+  top: calc(var(--header-h) + 28px);
+}
+
+.pinnedSheet {
+  background-color: var(--sheet);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-sheet);
+  overflow: hidden;
+}
+
+.pinnedTopBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pinnedTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pinnedTitle {
+  font-family: var(--font-data);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.pinnedBanner {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pinnedBannerConflict {
+  background-color: var(--correction-wash);
+  color: var(--correction-text);
+}
+
+.pinnedBannerPreview {
+  background-color: var(--ink);
+  color: var(--sheet);
+}
+
+.pinnedBannerNotice {
+  background-color: var(--desk);
+  color: var(--ink);
+}
+
+.miniGrid {
+  display: grid;
+  grid-template-columns: 60px repeat(3, minmax(0, 1fr));
+}
+
+.miniHeaderCell {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+  font-family: var(--font-data);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.miniHeaderCorner {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-data);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.miniTimeCell {
+  padding: 10px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-data);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.miniSlotCell {
+  padding: 8px 10px;
+  min-height: 68px;
+  border-bottom: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  transition: opacity 220ms var(--ease), background-color 220ms var(--ease);
+}
+
+.miniCellQuiet {
+  opacity: 0.55;
+}
+
+.miniCellConflict {
+  background-color: var(--correction-wash);
+  box-shadow: inset 0 0 0 1.5px var(--correction);
+}
+
+.miniCellDotted {
+  box-shadow: inset 0 0 0 1px var(--ink);
+  border-style: dashed;
+}
+
+.miniStudent {
+  font-family: var(--font-data);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.miniStudentStruck {
+  text-decoration: line-through;
+  color: var(--ink-soft);
+}
+
+.miniMeta {
+  font-family: var(--font-data);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+
+.miniConflictLine {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--correction-text);
+  margin-top: 2px;
+}
+
+.miniMoveNote {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.pinnedFooter {
+  padding: 12px 16px;
+  background-color: var(--sheet);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+/* Section 3: Reasons */
+
+.reasonCard {
+  background-color: var(--sheet);
+  border: 1px solid var(--rule-strong);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+}
+
+.reasonMain {
+  padding: 36px 32px;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.reasonStudent {
+  font-family: var(--font-data);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.reasonSentence {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  max-width: 22ch;
+}
+
+.reasonCode {
+  font-family: var(--font-data);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--correction-text);
+}
+
+.reasonFacts {
+  padding: 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.factsHeading {
+  font-family: var(--font-data);
+  font-size: 1.125rem;
+  font-weight: 600;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.factsList {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 20px;
+  font-size: 0.9375rem;
+}
+
+.factsTerm {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.factsDetail {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Section 4: Rules */
+
+.rulesLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.rulesList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.ruleRow {
+  border-bottom: 1px solid var(--rule);
+}
+
+.ruleButton {
+  width: 100%;
+  padding: 16px 14px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  transition: background-color 120ms var(--ease);
+}
+
+.ruleButton:hover,
+.ruleButtonActive {
+  background-color: var(--desk);
+}
+
+.ruleNum {
+  font-family: var(--font-data);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.ruleText {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.rulePreview {
+  position: sticky;
+  top: calc(var(--header-h) + 28px);
+  border: 1px solid var(--rule-strong);
+  background-color: var(--sheet);
+}
+
+.rulePreviewHead {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rulePreviewCode {
+  font-family: var(--font-data);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--correction-text);
+}
+
+.rulePreviewSentence {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ruleMiniGrid {
+  display: grid;
+  grid-template-columns: 56px repeat(2, minmax(0, 1fr));
+}
+
+.ruleNote {
+  padding: 12px 16px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+/* Section 5: Solver Benchmark */
+
+.solverGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.benchSheet {
+  background-color: var(--sheet);
+  border: 1px solid var(--rule-strong);
+}
+
+.benchTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.benchTable th,
+.benchTable td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.benchTable th {
+  font-weight: 600;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.benchNum {
+  text-align: right !important;
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.benchBarTrack {
+  width: 100%;
+  height: 10px;
+  background-color: var(--desk);
+  border-radius: var(--r-cell);
+  overflow: hidden;
+}
+
+.benchBarFill {
+  height: 100%;
+  background-color: var(--ink);
+}
+
+.benchBarFillCap {
+  height: 100%;
+  background-color: var(--ink-soft);
+}
+
+.benchCaption {
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.goalsList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.goalRow {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.goalName {
+  font-family: var(--font-data);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.goalDesc {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+/* Section 6: Student Preview */
+
+.studentLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.phoneSheet {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  background-color: var(--sheet);
+  border: 1px solid var(--rule-strong);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.phoneTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.phoneBrand {
+  font-family: var(--font-data);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.phoneName {
+  font-family: var(--font-data);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.phoneVivaBox {
+  padding: 16px;
+  border: 1px solid var(--rule-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.phoneDateBig {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 0.92;
+  color: var(--ink);
+}
+
+.phoneTime {
+  font-family: var(--font-data);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.phoneActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.phoneNotice {
+  padding: 14px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phoneBefore {
+  font-family: var(--font-data);
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.phoneAfter {
+  padding: 6px 8px;
+  font-family: var(--font-data);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.phoneRequestNote {
+  padding: 12px;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--desk);
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+
+.studentCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.studentBullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.studentBullets li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+
+/* Section 7: Closing */
+
+.closingSection {
+  background-color: var(--ink);
+  color: var(--sheet);
+}
+
+.closingInner {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 88px var(--gutter) 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.closingHeadline {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6.25rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+  color: var(--sheet);
+}
+
+.closingLead {
+  max-width: 46ch;
+  font-size: 1.1875rem;
+  color: rgb(252 253 253 / 0.82);
+}
+
+@media (max-width: 960px) {
+  .sectionInner {
+    padding: 56px 16px;
+  }
+
+  .sectionHead,
+  .repairLayout,
+  .reasonCard,
+  .rulesLayout,
+  .solverGrid,
+  .studentLayout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .repairPinnedWrap,
+  .rulePreview {
+    position: static;
+  }
+
+  .reasonMain {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 24px 20px;
+  }
+
+  .reasonFacts {
+    padding: 20px;
+  }
+
+  .closingInner {
+    padding: 56px 16px 40px;
+  }
+
+  .phoneActions {
+    grid-template-columns: 1fr;
+  }
+}

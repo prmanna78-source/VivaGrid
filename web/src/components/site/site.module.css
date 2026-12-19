@@ -1,0 +1,279 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--header-h);
+  background-color: var(--desk);
+  border-bottom: 1px solid var(--rule);
+}
+
+.headerInner {
+  max-width: var(--measure);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) auto;
+  align-items: stretch;
+}
+
+.brandCell {
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--rule);
+  padding-right: 20px;
+}
+
+.wordmark {
+  font-family: var(--font-data);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0 28px;
+}
+
+.navLink {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 120ms var(--ease);
+}
+
+.navLink:hover {
+  color: var(--ink);
+}
+
+.actionsCell {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-left: 1px solid var(--rule);
+  padding-left: 24px;
+}
+
+.signInLink {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.signInLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.menuToggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-control);
+  background-color: var(--sheet);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.mobileMenu {
+  display: none;
+}
+
+.demoErrorFloat {
+  position: fixed;
+  top: calc(var(--header-h) + 12px);
+  right: var(--gutter);
+  z-index: 50;
+  width: min(440px, calc(100vw - 32px));
+  box-shadow: var(--float);
+}
+
+@media (max-width: 960px) {
+  .headerInner {
+    grid-template-columns: 1fr auto;
+    padding: 0 16px;
+  }
+
+  .brandCell {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .nav,
+  .actionsCell {
+    display: none;
+  }
+
+  .menuToggle {
+    display: inline-flex;
+    align-self: center;
+  }
+
+  .mobileMenu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background-color: var(--sheet);
+    border-bottom: 1px solid var(--rule-strong);
+    box-shadow: var(--float);
+  }
+
+  .mobileLink {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .mobileActions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 6px;
+  }
+}
+
+/* Footer & Wordmark */
+
+.footer {
+  background-color: var(--ink);
+  color: var(--sheet);
+  border-top: 1px solid rgb(252 253 253 / 0.16);
+}
+
+.footerInner {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 56px var(--gutter) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.footerTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgb(252 253 253 / 0.18);
+}
+
+.footerStack {
+  max-width: 44ch;
+  color: rgb(252 253 253 / 0.78);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.footerColTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(252 253 253 / 0.64);
+  margin-bottom: 12px;
+}
+
+.footerList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footerLink {
+  font-size: 0.9375rem;
+  color: var(--sheet);
+  text-decoration: none;
+}
+
+.footerLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footerLinkButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sheet);
+  font-size: 0.9375rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.footerLinkButton:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.wordmarkGridWrap {
+  width: 100%;
+  padding-top: 8px;
+}
+
+.wordmarkGrid {
+  display: grid;
+  grid-template-columns: repeat(35, minmax(0, 1fr));
+  gap: 2px;
+  width: 100%;
+}
+
+.wordmarkCell {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 1px;
+  border: 1px solid rgb(252 253 253 / 0.08);
+}
+
+.wordmarkCellOn {
+  background-color: var(--sheet);
+  border-color: var(--ink);
+}
+
+.wordmarkSocket {
+  border: 1px dashed rgb(255 225 74 / 0.85);
+  background-color: rgb(255 225 74 / 0.12);
+}
+
+.wordmarkMoved {
+  position: absolute;
+  inset: 0;
+  background-color: var(--marker);
+  border: 1px solid var(--ink);
+  border-radius: 1px;
+  transform: translate(28%, -32%);
+}
+
+@media (max-width: 767px) {
+  .footerInner {
+    padding: 40px 16px 28px;
+    gap: 32px;
+  }
+
+  .footerTop {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-bottom: 28px;
+  }
+
+  .wordmarkGrid {
+    gap: 1px;
+  }
+}

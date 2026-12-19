@@ -1,0 +1,449 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--r-control);
+  border: 1px solid transparent;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms var(--ease), border-color 120ms var(--ease), color 120ms var(--ease), opacity 120ms var(--ease);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.buttonPrimary {
+  background-color: var(--marker);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.buttonPrimary:hover:not(:disabled) {
+  background-color: var(--marker-wash);
+}
+
+.buttonSecondary {
+  background-color: var(--sheet);
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.buttonSecondary:hover:not(:disabled) {
+  background-color: var(--desk);
+  border-color: var(--ink);
+}
+
+.buttonQuiet {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--ink);
+}
+
+.buttonQuiet:hover:not(:disabled) {
+  background-color: rgb(20 35 79 / 0.06);
+}
+
+.buttonDanger {
+  background-color: var(--correction);
+  border-color: var(--correction);
+  color: var(--sheet);
+}
+
+.buttonDanger:hover:not(:disabled) {
+  background-color: var(--correction-text);
+  border-color: var(--correction-text);
+}
+
+.buttonCompact {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 0.8125rem;
+}
+
+.buttonLarge {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 0.9375rem;
+}
+
+/* Field & Select */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.control,
+.textarea,
+.select {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-control);
+  background-color: var(--sheet);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  transition: border-color 120ms var(--ease);
+}
+
+@media (max-width: 767px) {
+  .control,
+  .textarea,
+  .select {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+}
+
+.control::placeholder,
+.textarea::placeholder {
+  color: var(--ink-faint);
+}
+
+.control:hover:not(:disabled),
+.textarea:hover:not(:disabled),
+.select:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.controlInvalid {
+  border-color: var(--correction);
+}
+
+.textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.selectWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+}
+
+.select {
+  appearance: none;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+.selectChevron {
+  position: absolute;
+  right: 10px;
+  pointer-events: none;
+  color: var(--ink-soft);
+}
+
+.hint {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.fieldError {
+  font-size: 0.8125rem;
+  color: var(--correction-text);
+}
+
+/* Tabs */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 120ms var(--ease), border-color 120ms var(--ease);
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tabActive {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--ink);
+}
+
+.tabCount {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chip */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: var(--r-cell);
+  font-family: var(--font-data);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chipDraft {
+  border: 1px dashed var(--ink);
+  background-color: var(--sheet);
+  color: var(--ink);
+}
+
+.chipPublished {
+  border: 1px solid var(--ink);
+  background-color: var(--ink);
+  color: var(--sheet);
+}
+
+.chipMarked {
+  border: 1px solid var(--marker);
+  background-color: var(--marker-wash);
+  color: var(--ink);
+}
+
+.chipCorrection {
+  border: 1px solid var(--correction);
+  background-color: var(--correction-wash);
+  color: var(--correction-text);
+}
+
+.chipNeutral {
+  border: 1px solid var(--rule-strong);
+  background-color: var(--sheet);
+  color: var(--ink-soft);
+}
+
+/* Dialog */
+
+.dialog {
+  width: min(480px, calc(100vw - 32px));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pop);
+  background-color: var(--sheet);
+  color: var(--ink);
+  box-shadow: var(--float);
+}
+
+.dialog::backdrop {
+  background-color: rgb(20 35 79 / 0.36);
+}
+
+.dialogHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dialogTitle {
+  font-family: var(--font-data);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.dialogBody {
+  padding: 20px;
+}
+
+.dialogFoot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--rule);
+}
+
+/* Toast */
+
+.toastRegion {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(420px, calc(100vw - 32px));
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-pop);
+  background-color: var(--sheet);
+  color: var(--ink);
+  box-shadow: var(--float);
+  font-size: 0.875rem;
+}
+
+.toastCorrection {
+  background-color: var(--correction-wash);
+  color: var(--correction-text);
+}
+
+.toastMessage {
+  flex: 1;
+}
+
+.toastClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ErrorNote, Empty, Waiting */
+
+.errorNote {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--correction);
+  border-radius: var(--r-control);
+  background-color: var(--correction-wash);
+  color: var(--correction-text);
+  font-size: 0.875rem;
+}
+
+.errorHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.errorIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.errorFields {
+  margin: 0;
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.errorMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 24px;
+  font-family: var(--font-data);
+  font-size: 0.8125rem;
+}
+
+.copyButton {
+  padding: 2px 8px;
+  border: 1px solid var(--correction);
+  border-radius: var(--r-cell);
+  background-color: var(--sheet);
+  color: var(--correction-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 28px 24px;
+  border: 1px solid var(--rule);
+  background-color: var(--sheet);
+}
+
+.emptyTitle {
+  font-family: var(--font-data);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.emptyText {
+  max-width: 56ch;
+  color: var(--ink-soft);
+}
+
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.waiting {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  border: 1px solid var(--rule);
+  background-color: var(--sheet);
+  color: var(--ink);
+}
+
+.waitingSecondary {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
