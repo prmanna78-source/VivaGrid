@@ -16,7 +16,7 @@ from sqlalchemy import (
     text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
 class Base(DeclarativeBase):
@@ -79,6 +79,8 @@ class Round(Base):
     live_timetable_id: Mapped[int | None] = mapped_column(
         ForeignKey("timetables.id", ondelete="SET NULL", use_alter=True)
     )
+    # How many timetables were ever made, so a deleted draft's number is never used again.
+    timetable_count: Mapped[int] = mapped_column(default=0, server_default="0")
     expires_at: Mapped[datetime | None]  # set on demo rounds only
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
@@ -209,9 +211,6 @@ class Timetable(Base):
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     published_at: Mapped[datetime | None]
 
-    bookings: Mapped[list["Booking"]] = relationship(passive_deletes=True)
-    unscheduled: Mapped[list["Unscheduled"]] = relationship(passive_deletes=True)
-
 
 class Booking(Base):
     __tablename__ = "bookings"
@@ -232,10 +231,6 @@ class Booking(Base):
     slot_id: Mapped[int]
     room_id: Mapped[int]
     pinned: Mapped[bool] = mapped_column(default=False)
-
-    examiners: Mapped[list["BookingExaminer"]] = relationship(
-        order_by="BookingExaminer.seat", passive_deletes=True, lazy="selectin"
-    )
 
 
 class BookingExaminer(Base):
