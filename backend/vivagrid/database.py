@@ -22,8 +22,11 @@ def engine() -> Engine:
 
 
 def session() -> Iterator[Session]:
-    with Session(engine(), expire_on_commit=False) as db, db.begin():
+    """Commits when the endpoint succeeds. An error skips the commit, and closing rolls back.
+    An endpoint may also commit early, so that nothing stays open while the solver runs."""
+    with Session(engine(), expire_on_commit=False) as db:
         yield db
+        db.commit()
 
 
 # scope="function" commits before the response is sent, so a failed commit never looks like success.
