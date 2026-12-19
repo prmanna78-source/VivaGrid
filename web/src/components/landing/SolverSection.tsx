@@ -34,10 +34,10 @@ export function SolverSection() {
     <section id="solver" className={styles.section}>
       <div className={styles.sectionInner}>
         <div className={styles.solverTop}>
-          <h2 className={styles.sectionTitle}>Ten-second solver, with stated limits.</h2>
+          <h2 className={styles.sectionTitle}>Ten-second solver.</h2>
           <p className={styles.sectionLead}>
-            OR-Tools CP-SAT runs in stages: place as many students as possible first, then optimise
-            for one goal. Rounds cap at 150 students, 40 examiners, 10 rooms and 100 slots.
+            OR-Tools CP-SAT places as many students as possible first, then optimises for one goal
+            within 10 seconds across up to 150 students, 40 examiners, 10 rooms and 100 slots.
           </p>
         </div>
 
@@ -77,12 +77,6 @@ export function SolverSection() {
               </div>
             );
           })}
-
-          <p className={styles.benchCaption}>
-            Measured with the benchmark script using a 10 s solver budget per round. Larger rounds
-            return the best valid timetable found before the clock stops rather than a mathematical
-            proof.
-          </p>
         </div>
 
         <div className={styles.goalsRow}>

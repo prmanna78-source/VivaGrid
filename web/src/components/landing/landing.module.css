@@ -11,21 +11,28 @@
 .sectionInk {
   background-color: var(--ink);
   color: var(--sheet);
-  border-bottom: 1px solid color-mix(in srgb, var(--sheet) 16%, transparent);
+  border-bottom: 1px solid rgb(252 253 253 / 0.16);
 }
 
 .sectionInner {
   max-width: var(--measure);
   margin: 0 auto;
-  padding: 88px var(--gutter);
+  padding: 104px var(--gutter);
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 48px;
 }
 
 .sectionTitle {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 6.2vw, 5.5rem);
-  font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 4.4vw, 4.5rem);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
   color: var(--ink);
   overflow-wrap: break-word;
   min-width: 0;
@@ -58,6 +65,11 @@
   overflow: hidden;
 }
 
+.repairPinnedViewport:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -4px;
+}
+
 .repairProgressTrack {
   width: 100%;
   height: 3px;
@@ -78,9 +90,9 @@
   width: 100%;
   max-width: var(--measure);
   margin: 0 auto;
-  padding: 28px var(--gutter) 32px;
+  padding: 24px var(--gutter) 28px;
   display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  grid-template-columns: minmax(260px, 0.35fr) minmax(0, 0.65fr);
   gap: 40px;
   align-items: center;
   min-height: 0;
@@ -89,167 +101,96 @@
 .repairStepStage {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
   min-width: 0;
-}
-
-.repairKicker {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--ink-soft);
 }
 
 .repairStepHeadline {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 4.4vw, 4.25rem);
-  font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
   color: var(--ink);
 }
 
 .repairStepProse {
-  max-width: 38ch;
-  font-size: 1.125rem;
-  line-height: 1.5;
+  max-width: 34ch;
+  font-size: 1.1875rem;
+  line-height: 1.48;
   color: var(--ink-soft);
-}
-
-.repairStepNav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding-top: 8px;
-}
-
-.repairNavPill {
-  padding: 6px 12px;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--r-control);
-  background-color: var(--sheet);
-  color: var(--ink-soft);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 120ms var(--ease), color 120ms var(--ease), border-color 120ms var(--ease);
-}
-
-.repairNavPill:hover {
-  border-color: var(--ink);
-  color: var(--ink);
-}
-
-.repairNavPillActive {
-  background-color: var(--ink);
-  border-color: var(--ink);
-  color: var(--sheet);
 }
 
 .pinnedSheet {
   width: 100%;
+  min-height: 66vh;
   background-color: var(--sheet);
   border: 1px solid var(--rule-strong);
   border-radius: var(--r-sheet);
   overflow: hidden;
-}
-
-.pinnedTopBar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--rule);
-}
-
-.pinnedTitleGroup {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.pinnedTitle {
-  font-family: var(--font-data);
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
-.pinnedBanner {
-  padding: 10px 18px;
-  border-bottom: 1px solid var(--rule);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.pinnedBannerConflict {
-  background-color: var(--correction-wash);
-  color: var(--correction-text);
-}
-
-.pinnedBannerPreview {
-  background-color: var(--ink);
-  color: var(--sheet);
-}
-
-.pinnedBannerNotice {
-  background-color: var(--desk);
-  color: var(--ink);
+  flex-direction: column;
 }
 
 .miniGrid {
+  flex: 1;
   display: grid;
-  grid-template-columns: 64px repeat(3, minmax(0, 1fr));
+  grid-template-columns: 72px repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto repeat(4, minmax(112px, 1fr));
 }
 
 .miniHeaderCell {
-  padding: 10px 12px;
+  padding: 14px 16px;
   border-bottom: 1px solid var(--rule);
   border-left: 1px solid var(--rule);
   font-family: var(--font-data);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--ink-soft);
 }
 
 .miniHeaderCorner {
-  padding: 10px 12px;
+  padding: 14px 12px;
   border-bottom: 1px solid var(--rule);
   font-family: var(--font-data);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--ink-soft);
   text-align: right;
 }
 
 .miniTimeCell {
-  padding: 12px;
+  padding: 16px 12px;
   border-bottom: 1px solid var(--rule);
   font-family: var(--font-data);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--ink-soft);
   text-align: right;
   font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.miniRow:last-child .miniTimeCell,
+.miniRow:last-child .miniSlotCell {
+  border-bottom: 0;
 }
 
 .miniSlotCell {
-  padding: 10px 12px;
-  min-height: 76px;
+  padding: 14px 16px;
+  min-height: 112px;
   border-bottom: 1px solid var(--rule);
   border-left: 1px solid var(--rule);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
   transition: opacity 220ms var(--ease), background-color 220ms var(--ease);
 }
 
 .miniCellQuiet {
-  opacity: 0.55;
+  opacity: 0.52;
 }
 
 .miniCellConflict {
@@ -258,16 +199,18 @@
 }
 
 .miniCellDotted {
-  box-shadow: inset 0 0 0 1px var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
   border-style: dashed;
 }
 
 .miniStudent {
   font-family: var(--font-data);
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1.2;
   color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .miniStudentStruck {
@@ -277,36 +220,27 @@
 
 .miniMeta {
   font-family: var(--font-data);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.25;
   color: var(--ink-soft);
 }
 
-.miniConflictLine {
-  display: flex;
+.miniStateLabel {
+  display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--correction-text);
-  margin-top: 2px;
-}
-
-.miniMoveNote {
-  font-size: 0.75rem;
+  gap: 6px;
+  margin-top: 4px;
+  font-family: var(--font-data);
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--ink);
-  margin-top: 2px;
 }
 
-.pinnedFooter {
-  padding: 12px 18px;
-  background-color: var(--sheet);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 16px;
-  font-size: 0.8125rem;
+.miniStateConflict {
+  color: var(--correction-text);
+}
+
+.miniStateMuted {
   color: var(--ink-soft);
 }
 
@@ -314,47 +248,40 @@
   display: none;
 }
 
-/* Section 3: Reasons (Full-bleed Ink ground, display statement, ruled facts row) */
+/* Section 3: Reasons */
 
 .reasonsInner {
   max-width: var(--measure);
   margin: 0 auto;
-  padding: 96px var(--gutter);
+  padding: 112px var(--gutter);
   display: flex;
   flex-direction: column;
-  gap: 36px;
-}
-
-.reasonsWho {
-  font-family: var(--font-data);
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: var(--marker);
+  gap: 48px;
 }
 
 .reasonsDisplay {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 6.4vw, 5.75rem);
-  font-weight: 700;
-  line-height: 0.93;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.25rem, 4.8vw, 4.75rem);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
   color: var(--sheet);
-  max-width: 24ch;
+  max-width: 18ch;
 }
 
 .reasonsFactsRow {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  border-top: 1px solid color-mix(in srgb, var(--sheet) 24%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--sheet) 24%, transparent);
+  border-top: 1px solid rgb(252 253 253 / 0.24);
+  border-bottom: 1px solid rgb(252 253 253 / 0.24);
 }
 
 .reasonsFactCell {
-  padding: 20px 18px;
-  border-right: 1px solid color-mix(in srgb, var(--sheet) 16%, transparent);
+  padding: 24px 20px;
+  border-right: 1px solid rgb(252 253 253 / 0.16);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .reasonsFactCell:first-child {
@@ -367,125 +294,54 @@
 }
 
 .reasonsFactLabel {
-  font-size: 0.8125rem;
-  color: color-mix(in srgb, var(--sheet) 68%, transparent);
+  font-family: var(--font-data);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--marker);
 }
 
 .reasonsFactValue {
-  font-family: var(--font-data);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--sheet);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: rgb(252 253 253 / 0.84);
 }
 
-/* Section 4: Rules (Compact list + large sticky conflict grid) */
+/* Section 4: Rules (Two-column ruled list) */
 
-.rulesLayout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: 48px;
-  align-items: start;
-}
-
-.rulesIntro {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-bottom: 28px;
-}
-
-.rulesList {
+.rulesGridList {
   list-style: none;
   padding: 0;
   margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
   border-top: 1px solid var(--rule-strong);
 }
 
-.ruleRow {
-  border-bottom: 1px solid var(--rule);
-}
-
-.ruleButton {
-  width: 100%;
-  padding: 15px 12px;
-  border: 0;
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
+.ruleGridItem {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  gap: 10px;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
   align-items: baseline;
-  transition: background-color 120ms var(--ease);
-}
-
-.ruleButton:hover,
-.ruleButtonActive {
-  background-color: var(--desk);
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule);
 }
 
 .ruleNum {
   font-family: var(--font-data);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
 
 .ruleText {
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 500;
   color: var(--ink);
 }
 
-.rulePreview {
-  position: sticky;
-  top: calc(var(--header-h) + 28px);
-  border: 1px solid var(--rule-strong);
-  background-color: var(--sheet);
-}
-
-.rulePreviewHead {
-  padding: 18px 20px;
-  border-bottom: 1px solid var(--rule);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.rulePreviewLabel {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--correction-text);
-}
-
-.rulePreviewSentence {
-  font-family: var(--font-data);
-  font-size: 1.375rem;
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--ink);
-}
-
-.ruleMiniGrid {
-  display: grid;
-  grid-template-columns: 64px repeat(2, minmax(0, 1fr));
-}
-
-.ruleMiniGrid .miniSlotCell {
-  min-height: 104px;
-  padding: 14px;
-}
-
-.ruleNote {
-  padding: 12px 20px;
-  border-top: 1px solid var(--rule);
-  font-size: 0.875rem;
-  color: var(--ink-soft);
-}
-
-/* Section 5: Solver Benchmark (Full-width bars with 10s limit line + ruled goals row) */
+/* Section 5: Solver Benchmark */
 
 .solverTop {
   display: flex;
@@ -493,14 +349,14 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 20px 40px;
-  margin-bottom: 40px;
+  margin-bottom: 48px;
 }
 
 .benchSheet {
   position: relative;
   background-color: var(--sheet);
   border: 1px solid var(--rule-strong);
-  margin-bottom: 40px;
+  margin-bottom: 48px;
 }
 
 .benchHeaderRow {
@@ -519,8 +375,12 @@
   grid-template-columns: 180px minmax(0, 1fr) 120px 160px;
   gap: 16px;
   align-items: center;
-  padding: 20px;
+  padding: 22px 20px;
   border-bottom: 1px solid var(--rule);
+}
+
+.benchRow:last-child {
+  border-bottom: 0;
 }
 
 .benchSize {
@@ -603,12 +463,6 @@
   color: var(--ink-soft);
 }
 
-.benchCaption {
-  padding: 14px 20px;
-  font-size: 0.875rem;
-  color: var(--ink-soft);
-}
-
 .goalsRow {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -655,7 +509,7 @@
 .studentInner {
   max-width: var(--measure);
   margin: 0 auto;
-  padding: 88px var(--gutter) 0;
+  padding: 104px var(--gutter) 0;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: 56px;
@@ -665,21 +519,8 @@
 .studentCopyCol {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding-bottom: 88px;
-}
-
-.studentBullets {
-  list-style: none;
-  padding: 0;
-  margin: 8px 0 0;
-  border-top: 1px solid var(--rule-strong);
-}
-
-.studentBullets li {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--rule);
-  color: var(--ink-soft);
+  gap: 20px;
+  padding-bottom: 104px;
 }
 
 .phoneWrap {
@@ -690,7 +531,7 @@
 
 .phoneSheet {
   width: 100%;
-  max-width: 480px;
+  max-width: 460px;
   margin: 0 auto;
   background-color: var(--sheet);
   border: 1px solid var(--ink);
@@ -702,9 +543,6 @@
 }
 
 .phoneTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--rule);
 }
@@ -715,39 +553,49 @@
   font-weight: 600;
 }
 
-.phoneName {
+.phoneHeading {
   font-family: var(--font-data);
-  font-size: 2rem;
+  font-size: 1.75rem;
   font-weight: 600;
   line-height: 1.1;
 }
 
-.phoneVivaBox {
-  padding: 18px;
+.phoneOutlineBox {
   border: 1px solid var(--rule-strong);
   display: flex;
   flex-direction: column;
-  gap: 6px;
 }
 
-.phoneDateBig {
-  font-family: var(--font-display);
-  font-size: 3.25rem;
-  font-weight: 700;
-  line-height: 0.9;
+.phoneOutlineRow {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-data);
+  font-size: 1rem;
+  font-weight: 600;
   color: var(--ink);
 }
 
-.phoneTime {
-  font-family: var(--font-data);
-  font-size: 1.125rem;
-  font-weight: 600;
+.phoneOutlineRow:last-child {
+  border-bottom: 0;
 }
 
 .phoneActions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+}
+
+.phoneActionCell {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-control);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .phoneNotice {
@@ -758,9 +606,17 @@
   gap: 8px;
 }
 
-.phoneBefore {
+.phoneNoticeTitle {
   font-family: var(--font-data);
   font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.phoneBefore {
+  padding: 6px 10px;
+  border: 1px dashed var(--rule-strong);
+  font-family: var(--font-data);
+  font-size: 0.875rem;
   color: var(--ink-soft);
   text-decoration: line-through;
 }
@@ -768,16 +624,8 @@
 .phoneAfter {
   padding: 8px 10px;
   font-family: var(--font-data);
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-.phoneRequestNote {
-  padding: 12px 14px;
-  border: 1px solid var(--rule-strong);
-  background-color: var(--desk);
   font-size: 0.875rem;
-  color: var(--ink);
+  font-weight: 600;
 }
 
 /* Section 7: Closing */
@@ -790,7 +638,7 @@
 .closingInner {
   max-width: var(--measure);
   margin: 0 auto;
-  padding: 176px var(--gutter) 56px;
+  padding: 184px var(--gutter) 64px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -799,24 +647,24 @@
 
 .closingHeadline {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 7vw, 6.25rem);
-  font-weight: 700;
-  line-height: 0.88;
-  letter-spacing: -0.02em;
-  max-width: 15ch;
+  font-size: clamp(2.25rem, 4.8vw, 4.75rem);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  max-width: 16ch;
   color: var(--sheet);
 }
 
 .closingLead {
   max-width: 46ch;
   font-size: 1.1875rem;
-  color: color-mix(in srgb, var(--sheet) 82%, transparent);
+  color: rgb(252 253 253 / 0.82);
 }
 
 @media (max-width: 960px) {
   .sectionInner,
   .reasonsInner {
-    padding: 56px 16px;
+    padding: 64px 16px;
   }
 
   .repairDesktop {
@@ -833,13 +681,13 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
-    margin-bottom: 32px;
+    margin-bottom: 36px;
   }
 
   .repairMobileList {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 44px;
   }
 
   .repairMobileStep {
@@ -848,15 +696,26 @@
     gap: 14px;
   }
 
+  .pinnedSheet {
+    min-height: 0;
+  }
+
   .miniGrid {
-    grid-template-columns: 48px repeat(3, minmax(0, 1fr));
+    grid-template-columns: 50px repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto repeat(4, minmax(78px, auto));
   }
 
   .miniHeaderCell,
   .miniHeaderCorner,
   .miniTimeCell,
   .miniSlotCell {
-    padding: 7px 6px;
+    padding: 8px 6px;
+    min-height: 78px;
+  }
+
+  .miniHeaderCell,
+  .miniHeaderCorner {
+    min-height: 0;
   }
 
   .miniStudent {
@@ -864,8 +723,7 @@
   }
 
   .miniMeta,
-  .miniMoveNote,
-  .miniConflictLine {
+  .miniStateLabel {
     font-size: 0.6875rem;
   }
 
@@ -876,22 +734,17 @@
   .reasonsFactCell,
   .reasonsFactCell:first-child,
   .reasonsFactCell:last-child {
-    padding: 14px 0;
+    padding: 16px 0;
     border-right: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--sheet) 16%, transparent);
+    border-bottom: 1px solid rgb(252 253 253 / 0.16);
   }
 
   .reasonsFactCell:last-child {
     border-bottom: 0;
   }
 
-  .rulesLayout {
+  .rulesGridList {
     grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .rulePreview {
-    position: static;
   }
 
   .benchHeaderRow {
@@ -941,7 +794,7 @@
 
   .studentInner {
     grid-template-columns: 1fr;
-    padding: 56px 16px 0;
+    padding: 64px 16px 0;
     gap: 28px;
   }
 

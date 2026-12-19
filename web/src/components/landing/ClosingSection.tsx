@@ -9,8 +9,7 @@ export function ClosingSection() {
           See a full round and test a repair yourself.
         </h2>
         <p className={styles.closingLead}>
-          One click opens an example round with a solved timetable, real conflicts to trigger and
-          a 24-hour demo round of your own.
+          One click creates a private demo round that lasts 24 hours.
         </p>
         <DemoButton size="large" inlineStatus />
       </div>

@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
 import { OctagonAlert } from 'lucide-react';
-import { Chip } from '@/components/ui/Chip';
 import styles from './landing.module.css';
 
 interface RepairStep {
@@ -14,64 +14,135 @@ interface RepairStep {
 const STEPS: Array<RepairStep> = [
   {
     id: 0,
-    title: 'Published timetable',
-    copy: 'Timetable 3 is live with all 48 vivas placed and zero conflicts. 23CS027 Pooja Mehta and 23CS038 Sneha Pillai both have Dr. Rao as an examiner.',
+    title: 'Published',
+    copy: 'Every student is placed with zero conflicts.',
   },
   {
     id: 1,
-    title: 'Dr. Rao becomes unavailable',
-    copy: 'Dr. Rao removes Tuesday afternoon through his private link. Nothing moves automatically. Only those two bookings turn red with conflicts.',
+    title: 'An examiner drops out',
+    copy: 'One examiner removes an afternoon slot, leaving two bookings in conflict.',
   },
   {
     id: 2,
-    title: 'Repair preview',
-    copy: 'Two bookings move. The other 46 stay put. Pooja Mehta keeps her slot with Dr. Iyer taking Dr. Rao’s seat. Sneha Pillai moves to Lab 2 at 15:30.',
+    title: 'Only the affected vivas move',
+    copy: 'The repair moves those two bookings while the rest stay put.',
   },
   {
     id: 3,
-    title: 'Published again, five notices',
-    copy: 'Timetable 4 goes live. Only the five people whose vivas changed receive notices. The remaining 46 students and unaffected examiners hear nothing.',
+    title: 'Only those people are told',
+    copy: 'Publishing creates notices only for the people whose booking changed.',
   },
 ];
 
 const ROOMS = ['Seminar', 'Lab 2', 'Lab 5'];
-const ROWS = ['14:00', '14:30', '15:00', '15:30'];
+const ROWS = ['10:30', '11:00', '11:30', '12:00'];
+
+const STATIC_CELLS: Record<string, { student: string; examiners: string }> = {
+  '10:30-0': { student: '23CS009 Vikram Joshi', examiners: 'Iyer, Chatterjee' },
+  '10:30-2': { student: '23CS010 Meera Menon', examiners: 'Kaur, Roy' },
+  '11:00-1': { student: '23CS012 Devika Sen', examiners: 'Patel, Nair' },
+  '11:00-2': { student: '23CS013 Kabir Das', examiners: 'Iyer, Kaur' },
+  '11:30-0': { student: '23CS014 Tara Bose', examiners: 'Chatterjee, Roy' },
+  '11:30-1': { student: '23CS015 Arjun Verma', examiners: 'Nair, Kulkarni' },
+  '12:00-0': { student: '23CS017 Ananya Sen', examiners: 'Roy, Kaur' },
+  '12:00-2': { student: '23CS018 Kiran Das', examiners: 'Nair, Chatterjee' },
+};
 
 function RepairTimetableSheet({ step }: { step: number }) {
   const isConflict = step === 1;
   const isPreview = step === 2;
   const isAfter = step >= 2;
 
+  function renderCell(time: string, roomIdx: number) {
+    // Pooja Mehta stays in 11:00 Seminar with a changed examiner
+    if (time === '11:00' && roomIdx === 0) {
+      return (
+        <div
+          className={[
+            styles.miniSlotCell,
+            isConflict ? styles.miniCellConflict : '',
+            isPreview ? 'marked' : '',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        >
+          <span className={styles.miniStudent}>23CS011 Pooja Mehta</span>
+          <span className={styles.miniMeta}>{isAfter ? 'Iyer, Roy' : 'Kulkarni, Roy'}</span>
+          {isConflict ? (
+            <span className={`${styles.miniStateLabel} ${styles.miniStateConflict}`}>
+              <OctagonAlert size={14} strokeWidth={1.5} aria-hidden="true" />
+              <span>Conflict</span>
+            </span>
+          ) : null}
+          {isPreview ? <span className={styles.miniStateLabel}>Moved</span> : null}
+        </div>
+      );
+    }
+
+    // Sneha Pillai starts at 11:30 Lab 5 and moves to 12:00 Lab 2
+    if (time === '11:30' && roomIdx === 2) {
+      return (
+        <div
+          className={[
+            styles.miniSlotCell,
+            isConflict ? styles.miniCellConflict : '',
+            isPreview ? styles.miniCellDotted : '',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        >
+          {step <= 1 ? (
+            <>
+              <span className={styles.miniStudent}>23CS016 Sneha Pillai</span>
+              <span className={styles.miniMeta}>Kulkarni, Iyer</span>
+              {isConflict ? (
+                <span className={`${styles.miniStateLabel} ${styles.miniStateConflict}`}>
+                  <OctagonAlert size={14} strokeWidth={1.5} aria-hidden="true" />
+                  <span>Conflict</span>
+                </span>
+              ) : null}
+            </>
+          ) : isPreview ? (
+            <>
+              <span className={`${styles.miniStudent} ${styles.miniStudentStruck}`}>
+                23CS016 Sneha Pillai
+              </span>
+              <span className={`${styles.miniStateLabel} ${styles.miniStateMuted}`}>Moved</span>
+            </>
+          ) : null}
+        </div>
+      );
+    }
+
+    if (time === '12:00' && roomIdx === 1) {
+      return (
+        <div className={[styles.miniSlotCell, isPreview ? 'marked' : ''].filter(Boolean).join(' ')}>
+          {isAfter ? (
+            <>
+              <span className={styles.miniStudent}>23CS016 Sneha Pillai</span>
+              <span className={styles.miniMeta}>Kaur, Patel</span>
+              {isPreview ? <span className={styles.miniStateLabel}>Moved</span> : null}
+            </>
+          ) : null}
+        </div>
+      );
+    }
+
+    const staticCell = STATIC_CELLS[`${time}-${roomIdx}`];
+    if (!staticCell) {
+      return <div className={styles.miniSlotCell} />;
+    }
+
+    return (
+      <div className={[styles.miniSlotCell, isPreview ? styles.miniCellQuiet : ''].filter(Boolean).join(' ')}>
+        <span className={styles.miniStudent}>{staticCell.student}</span>
+        <span className={styles.miniMeta}>{staticCell.examiners}</span>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.pinnedSheet}>
-      <div className={styles.pinnedTopBar}>
-        <div className={styles.pinnedTitleGroup}>
-          <span className={styles.pinnedTitle}>{isAfter ? 'Timetable 4' : 'Timetable 3'}</span>
-          <Chip tone={isPreview ? 'draft' : 'published'}>
-            {isPreview ? 'Draft' : 'Published'}
-          </Chip>
-        </div>
-        <span className={styles.miniMeta}>Tue 22 Dec, IST</span>
-      </div>
-
-      {isConflict ? (
-        <div className={`${styles.pinnedBanner} ${styles.pinnedBannerConflict}`}>
-          <span>2 conflicts. Dr. Rao is not free from 14:00 to 16:00.</span>
-        </div>
-      ) : null}
-
-      {isPreview ? (
-        <div className={`${styles.pinnedBanner} ${styles.pinnedBannerPreview}`}>
-          <span>2 of 48 bookings move. 46 stay. 0 conflicts.</span>
-        </div>
-      ) : null}
-
-      {step === 3 ? (
-        <div className={`${styles.pinnedBanner} ${styles.pinnedBannerNotice}`}>
-          <span>5 notices written for affected people. 46 students untouched.</span>
-        </div>
-      ) : null}
-
       <div className={styles.miniGrid}>
         <span className={styles.miniHeaderCorner}>IST</span>
         {ROOMS.map((room) => (
@@ -81,155 +152,15 @@ function RepairTimetableSheet({ step }: { step: number }) {
         ))}
 
         {ROWS.map((time) => (
-          <div key={time} style={{ display: 'contents' }}>
+          <div key={time} className={styles.miniRow} style={{ display: 'contents' }}>
             <span className={styles.miniTimeCell}>{time}</span>
-
-            {time === '14:30' ? (
-              <div
-                className={[
-                  styles.miniSlotCell,
-                  isConflict ? styles.miniCellConflict : '',
-                  isPreview ? 'marked' : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-              >
-                <span className={styles.miniStudent}>23CS027 Pooja Mehta</span>
-                <span className={styles.miniMeta}>{isAfter ? 'Iyer, Roy' : 'Rao, Roy'}</span>
-                {isConflict ? (
-                  <span className={styles.miniConflictLine}>
-                    <OctagonAlert size={12} strokeWidth={1.5} aria-hidden="true" />
-                    <span>Dr. Rao not free</span>
-                  </span>
-                ) : null}
-                {isPreview ? (
-                  <span className={styles.miniMoveNote}>Examiner: Rao to Iyer</span>
-                ) : null}
+            {ROOMS.map((room, roomIdx) => (
+              <div key={`${time}-${room}`} style={{ display: 'contents' }}>
+                {renderCell(time, roomIdx)}
               </div>
-            ) : (
-              <div
-                className={[styles.miniSlotCell, isPreview ? styles.miniCellQuiet : '']
-                  .filter(Boolean)
-                  .join(' ')}
-              >
-                {time === '14:00' ? (
-                  <>
-                    <span className={styles.miniStudent}>23CS023 Kabir Roy</span>
-                    <span className={styles.miniMeta}>Nair, Iyer</span>
-                  </>
-                ) : time === '15:00' ? (
-                  <>
-                    <span className={styles.miniStudent}>23CS035 Devika Sen</span>
-                    <span className={styles.miniMeta}>Patel, Roy</span>
-                  </>
-                ) : (
-                  <>
-                    <span className={styles.miniStudent}>23CS041 Arjun Das</span>
-                    <span className={styles.miniMeta}>Kulkarni, Kaur</span>
-                  </>
-                )}
-              </div>
-            )}
-
-            {time === '15:30' && isAfter ? (
-              <div
-                className={[styles.miniSlotCell, isPreview ? 'marked' : '']
-                  .filter(Boolean)
-                  .join(' ')}
-              >
-                <span className={styles.miniStudent}>23CS038 Sneha Pillai</span>
-                <span className={styles.miniMeta}>Kaur, Nair</span>
-                {isPreview ? (
-                  <span className={styles.miniMoveNote}>Moved from 15:00, Lab 5</span>
-                ) : null}
-              </div>
-            ) : (
-              <div
-                className={[styles.miniSlotCell, isPreview ? styles.miniCellQuiet : '']
-                  .filter(Boolean)
-                  .join(' ')}
-              >
-                {time === '14:30' ? (
-                  <>
-                    <span className={styles.miniStudent}>23CS028 Rohan Iyer</span>
-                    <span className={styles.miniMeta}>Kulkarni, Patel</span>
-                  </>
-                ) : time === '15:00' ? (
-                  <>
-                    <span className={styles.miniStudent}>23CS036 Tara Bose</span>
-                    <span className={styles.miniMeta}>Iyer, Chatterjee</span>
-                  </>
-                ) : null}
-              </div>
-            )}
-
-            {time === '15:00' ? (
-              <div
-                className={[
-                  styles.miniSlotCell,
-                  isConflict ? styles.miniCellConflict : '',
-                  isPreview ? styles.miniCellDotted : '',
-                  step === 3 ? styles.miniCellQuiet : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-              >
-                {step <= 1 ? (
-                  <>
-                    <span className={styles.miniStudent}>23CS038 Sneha Pillai</span>
-                    <span className={styles.miniMeta}>Rao, Nair</span>
-                    {isConflict ? (
-                      <span className={styles.miniConflictLine}>
-                        <OctagonAlert size={12} strokeWidth={1.5} aria-hidden="true" />
-                        <span>Dr. Rao not free</span>
-                      </span>
-                    ) : null}
-                  </>
-                ) : isPreview ? (
-                  <>
-                    <span className={`${styles.miniStudent} ${styles.miniStudentStruck}`}>
-                      23CS038 Sneha Pillai
-                    </span>
-                    <span className={styles.miniMeta}>Moved to 15:30, Lab 2</span>
-                  </>
-                ) : null}
-              </div>
-            ) : (
-              <div
-                className={[styles.miniSlotCell, isPreview ? styles.miniCellQuiet : '']
-                  .filter(Boolean)
-                  .join(' ')}
-              >
-                {time === '14:00' ? (
-                  <>
-                    <span className={styles.miniStudent}>23CS024 Mira Patel</span>
-                    <span className={styles.miniMeta}>Kaur, Kulkarni</span>
-                  </>
-                ) : time === '14:30' ? (
-                  <>
-                    <span className={styles.miniStudent}>23CS029 Nia Verma</span>
-                    <span className={styles.miniMeta}>Chatterjee, Nair</span>
-                  </>
-                ) : (
-                  <>
-                    <span className={styles.miniStudent}>23CS042 Zoya Khan</span>
-                    <span className={styles.miniMeta}>Roy, Patel</span>
-                  </>
-                )}
-              </div>
-            )}
+            ))}
           </div>
         ))}
-      </div>
-
-      <div className={styles.pinnedFooter}>
-        <span>
-          {step === 0 && 'Checked after every change. 0 conflicts.'}
-          {step === 1 && 'Saved availability removed. Live timetable flagged.'}
-          {step === 2 && 'Preference order: room, then examiner, then time.'}
-          {step === 3 && 'Notices sent: Pooja, Sneha, Dr. Rao, Dr. Iyer, Dr. Kaur.'}
-        </span>
-        <span>Example round</span>
       </div>
     </div>
   );
@@ -278,9 +209,18 @@ export function RepairScrollSection() {
     };
   }, []);
 
-  function jumpToStep(stepIndex: number) {
-    setActiveStep(stepIndex);
-    setProgress((stepIndex + 1) / 4);
+  function onStageKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    let next: number;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      next = Math.min(3, activeStep + 1);
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      next = Math.max(0, activeStep - 1);
+    } else {
+      return;
+    }
+    event.preventDefault();
+    setActiveStep(next);
+    setProgress((next + 1) / 4);
   }
 
   const current = STEPS[activeStep];
@@ -288,7 +228,13 @@ export function RepairScrollSection() {
   return (
     <section id="repair">
       <div ref={trackRef} className={styles.repairDesktop}>
-        <div className={styles.repairPinnedViewport}>
+        <div
+          className={styles.repairPinnedViewport}
+          tabIndex={0}
+          role="region"
+          aria-label="Repair steps, press arrow keys to step through"
+          onKeyDown={onStageKeyDown}
+        >
           <div className={styles.repairProgressTrack} aria-hidden="true">
             <div
               className={styles.repairProgressBar}
@@ -297,29 +243,9 @@ export function RepairScrollSection() {
           </div>
 
           <div className={styles.repairStageInner}>
-            <div className={styles.repairStepStage}>
-              <p className={styles.repairKicker}>Two bookings move. The other 46 stay put.</p>
+            <div className={styles.repairStepStage} aria-live="polite">
               <h2 className={styles.repairStepHeadline}>{current.title}</h2>
               <p className={styles.repairStepProse}>{current.copy}</p>
-
-              <div className={styles.repairStepNav} role="group" aria-label="Repair steps">
-                {STEPS.map((step, idx) => (
-                  <button
-                    key={step.id}
-                    type="button"
-                    aria-pressed={activeStep === idx}
-                    className={[
-                      styles.repairNavPill,
-                      activeStep === idx ? styles.repairNavPillActive : '',
-                    ]
-                      .filter(Boolean)
-                      .join(' ')}
-                    onClick={() => jumpToStep(idx)}
-                  >
-                    {step.title}
-                  </button>
-                ))}
-              </div>
             </div>
 
             <RepairTimetableSheet step={activeStep} />
@@ -330,10 +256,9 @@ export function RepairScrollSection() {
       <div className={styles.repairMobile}>
         <div className={styles.sectionInner}>
           <div className={styles.repairMobileHead}>
-            <h2 className={styles.sectionTitle}>Two bookings move. The other 46 stay put.</h2>
+            <h2 className={styles.sectionTitle}>Repair</h2>
             <p className={styles.sectionLead}>
-              Follow the same two bookings from the hero, 23CS027 Pooja Mehta and 23CS038 Sneha
-              Pillai, through a Tuesday afternoon change.
+              Only affected bookings move when availability changes.
             </p>
           </div>
 

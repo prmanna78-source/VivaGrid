@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { ToastProvider } from '@/components/ui/Toast';
-import { dataFont, displayFont, uiFont } from './fonts';
+import { siteFont } from './fonts';
 import { SmoothScroll } from '@/components/site/SmoothScroll';
 import './globals.css';
 
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en-IN"
-      className={`${displayFont.variable} ${uiFont.variable} ${dataFont.variable}`}
+      className={siteFont.variable}
     >
       <body>
         <SmoothScroll />

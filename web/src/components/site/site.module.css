@@ -28,7 +28,7 @@
   font-family: var(--font-data);
   font-size: 1.25rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
   text-decoration: none;
   color: var(--ink);
 }

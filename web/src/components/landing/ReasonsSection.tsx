@@ -1,36 +1,43 @@
 import styles from './landing.module.css';
 
+const REASONS = [
+  {
+    title: 'No availability',
+    detail: 'The student has not entered any free slots.',
+  },
+  {
+    title: 'No suitable examiner',
+    detail: 'No active examiner besides the guide covers the subject.',
+  },
+  {
+    title: 'No shared free time',
+    detail: 'Two suitable examiners are never free when the student is.',
+  },
+  {
+    title: 'No room',
+    detail: 'Examiners and the student are free, but no room is open then.',
+  },
+  {
+    title: 'Daily limits reached',
+    detail: 'Suitable examiners have reached their daily limit.',
+  },
+];
+
 export function ReasonsSection() {
   return (
     <section id="reasons" className={styles.sectionInk}>
       <div className={styles.reasonsInner}>
-        <p className={styles.reasonsWho}>23CS104 Riya Verma, Example</p>
         <h2 className={styles.reasonsDisplay}>
-          Two suitable examiners are never free when Riya Verma is. Closest: Tue 10:00, where only
-          Dr. Suresh Iyer is free.
+          If a student can&apos;t be placed, you see why.
         </h2>
 
         <dl className={styles.reasonsFactsRow}>
-          <div className={styles.reasonsFactCell}>
-            <dt className={styles.reasonsFactLabel}>Subject</dt>
-            <dd className={styles.reasonsFactValue}>Robotics</dd>
-          </div>
-          <div className={styles.reasonsFactCell}>
-            <dt className={styles.reasonsFactLabel}>Guide</dt>
-            <dd className={styles.reasonsFactValue}>Dr. Meera Nair cannot examine Riya</dd>
-          </div>
-          <div className={styles.reasonsFactCell}>
-            <dt className={styles.reasonsFactLabel}>Riya free</dt>
-            <dd className={styles.reasonsFactValue}>Tue 10:00, Tue 14:00, Wed 11:00</dd>
-          </div>
-          <div className={styles.reasonsFactCell}>
-            <dt className={styles.reasonsFactLabel}>Tue 10:00</dt>
-            <dd className={styles.reasonsFactValue}>Only Dr. Suresh Iyer is free</dd>
-          </div>
-          <div className={styles.reasonsFactCell}>
-            <dt className={styles.reasonsFactLabel}>Tue 14:00 and Wed 11:00</dt>
-            <dd className={styles.reasonsFactValue}>No suitable examiner free</dd>
-          </div>
+          {REASONS.map((item) => (
+            <div key={item.title} className={styles.reasonsFactCell}>
+              <dt className={styles.reasonsFactLabel}>{item.title}</dt>
+              <dd className={styles.reasonsFactValue}>{item.detail}</dd>
+            </div>
+          ))}
         </dl>
       </div>
     </section>

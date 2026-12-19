@@ -28,9 +28,9 @@
   --block-ink-side: #14513b;
   --block-ink-front: #06261a;
 
-  --font-display: var(--font-display-face), "Noto Sans", system-ui, sans-serif;
-  --font-ui: var(--font-ui-face), "Noto Sans", system-ui, sans-serif;
-  --font-data: var(--font-data-face), "Noto Sans", system-ui, sans-serif;
+  --font-display: var(--font-face), "Noto Sans", system-ui, sans-serif;
+  --font-ui: var(--font-face), "Noto Sans", system-ui, sans-serif;
+  --font-data: var(--font-face), "Noto Sans", system-ui, sans-serif;
 
   --r-sheet: 0px;
   --r-cell: 2px;
