@@ -2,51 +2,36 @@ import styles from './landing.module.css';
 
 export function ReasonsSection() {
   return (
-    <section id="reasons" className={styles.section}>
-      <div className={styles.sectionInner}>
-        <div className={styles.sectionHead}>
-          <h2 className={styles.sectionTitle}>Every unplaced student gets a real reason.</h2>
-          <p className={styles.sectionLead}>
-            When the solver cannot place someone, a separate pass checks the final timetable and
-            names the exact bottleneck and facts behind it.
-          </p>
-        </div>
+    <section id="reasons" className={styles.sectionInk}>
+      <div className={styles.reasonsInner}>
+        <p className={styles.reasonsWho}>23CS104 Riya Verma, Example</p>
+        <h2 className={styles.reasonsDisplay}>
+          Two suitable examiners are never free when Riya Verma is. Closest: Tue 10:00, where only
+          Dr. Suresh Iyer is free.
+        </h2>
 
-        <article className={styles.reasonCard} aria-label="Example unscheduled student reason">
-          <div className={styles.reasonMain}>
-            <div>
-              <p className={styles.reasonStudent}>23CS104 Riya Verma (Example)</p>
-              <p className={styles.reasonCode}>Reason code: NO_COMMON_SLOT</p>
-            </div>
-            <p className={styles.reasonSentence}>
-              Two suitable examiners are never free when Riya Verma is. Closest: Tue 10:00, where
-              only Dr. Suresh Iyer is free.
-            </p>
+        <dl className={styles.reasonsFactsRow}>
+          <div className={styles.reasonsFactCell}>
+            <dt className={styles.reasonsFactLabel}>Subject</dt>
+            <dd className={styles.reasonsFactValue}>Robotics</dd>
           </div>
-
-          <div className={styles.reasonFacts}>
-            <h3 className={styles.factsHeading}>Facts checked</h3>
-            <dl className={styles.factsList}>
-              <dt className={styles.factsTerm}>Subject</dt>
-              <dd className={styles.factsDetail}>Robotics</dd>
-
-              <dt className={styles.factsTerm}>Guide</dt>
-              <dd className={styles.factsDetail}>Dr. Meera Nair (cannot examine Riya)</dd>
-
-              <dt className={styles.factsTerm}>Riya free</dt>
-              <dd className={styles.factsDetail}>Tue 10:00, Tue 14:00, Wed 11:00</dd>
-
-              <dt className={styles.factsTerm}>Tue 10:00</dt>
-              <dd className={styles.factsDetail}>Dr. Suresh Iyer free (1 of 2 examiners needed)</dd>
-
-              <dt className={styles.factsTerm}>Tue 14:00</dt>
-              <dd className={styles.factsDetail}>No suitable examiner free</dd>
-
-              <dt className={styles.factsTerm}>Wed 11:00</dt>
-              <dd className={styles.factsDetail}>No suitable examiner free</dd>
-            </dl>
+          <div className={styles.reasonsFactCell}>
+            <dt className={styles.reasonsFactLabel}>Guide</dt>
+            <dd className={styles.reasonsFactValue}>Dr. Meera Nair cannot examine Riya</dd>
           </div>
-        </article>
+          <div className={styles.reasonsFactCell}>
+            <dt className={styles.reasonsFactLabel}>Riya free</dt>
+            <dd className={styles.reasonsFactValue}>Tue 10:00, Tue 14:00, Wed 11:00</dd>
+          </div>
+          <div className={styles.reasonsFactCell}>
+            <dt className={styles.reasonsFactLabel}>Tue 10:00</dt>
+            <dd className={styles.reasonsFactValue}>Only Dr. Suresh Iyer is free</dd>
+          </div>
+          <div className={styles.reasonsFactCell}>
+            <dt className={styles.reasonsFactLabel}>Tue 14:00 and Wed 11:00</dt>
+            <dd className={styles.reasonsFactValue}>No suitable examiner free</dd>
+          </div>
+        </dl>
       </div>
     </section>
   );

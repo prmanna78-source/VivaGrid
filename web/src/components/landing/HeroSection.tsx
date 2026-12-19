@@ -104,7 +104,7 @@ export function HeroSection() {
     }
     const timer = window.setTimeout(() => {
       setRaoOut(true);
-    }, 1000);
+    }, 1500);
     return () => window.clearTimeout(timer);
   }, [hasInteracted]);
 
@@ -116,8 +116,8 @@ export function HeroSection() {
     const rect = el.getBoundingClientRect();
     const nx = (event.clientX - rect.left) / rect.width - 0.5;
     const ny = (event.clientY - rect.top) / rect.height - 0.5;
-    el.style.setProperty('--tilt-x', `${(nx * 5).toFixed(2)}deg`);
-    el.style.setProperty('--tilt-y', `${(-ny * 5).toFixed(2)}deg`);
+    el.style.setProperty('--tilt-x', `${(nx * 7).toFixed(2)}deg`);
+    el.style.setProperty('--tilt-y', `${(-ny * 7).toFixed(2)}deg`);
   }
 
   function handlePointerLeave() {
@@ -139,7 +139,7 @@ export function HeroSection() {
       <div className={styles.heroInner}>
         <div className={styles.heroCopy}>
           <h1 className={styles.headline}>
-            Dr. Rao is out.
+            <span className={styles.headlineLineOne}>Dr. Rao is out.</span>
             <span className={styles.headlineLineTwo}>Two vivas move.</span>
           </h1>
           <p className={styles.lead}>
@@ -216,6 +216,10 @@ export function HeroSection() {
                                 .filter(Boolean)
                                 .join(' ')}
                             >
+                              <div className={styles.blockFaceFront} aria-hidden="true" />
+                              <div className={styles.blockFaceLeft} aria-hidden="true" />
+                              <div className={styles.blockFaceRight} aria-hidden="true" />
+                              <div className={styles.blockFaceBack} aria-hidden="true" />
                               <div className={styles.blockFaceTop}>
                                 <span className={styles.blockCode}>{cell.code}</span>
                                 <span className={styles.blockExaminers}>
@@ -226,8 +230,6 @@ export function HeroSection() {
                                     : cell.examiners}
                                 </span>
                               </div>
-                              <div className={styles.blockFaceSide} aria-hidden="true" />
-                              <div className={styles.blockFaceFront} aria-hidden="true" />
                             </div>
                           ) : null}
                         </div>

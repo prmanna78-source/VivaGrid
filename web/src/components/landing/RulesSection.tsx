@@ -7,9 +7,10 @@ import styles from './landing.module.css';
 interface RuleCase {
   number: string;
   rule: string;
-  code: string;
+  conflictLabel: string;
   sentence: string;
   badCells: Array<string>;
+  roomClosed?: boolean;
   cells: Record<string, { student: string; examiners: string; struck?: boolean }>;
 }
 
@@ -17,7 +18,7 @@ const RULES: Array<RuleCase> = [
   {
     number: '01',
     rule: 'One viva per student.',
-    code: 'STUDENT_TWICE',
+    conflictLabel: 'Conflict: more than one viva',
     sentence: 'Ananya Sen has more than one viva.',
     badCells: ['10:00-A-101', '10:30-A-102'],
     cells: {
@@ -30,7 +31,7 @@ const RULES: Array<RuleCase> = [
   {
     number: '02',
     rule: 'Two different examiners per viva.',
-    code: 'SAME_EXAMINER_TWICE',
+    conflictLabel: 'Conflict: same examiner twice',
     sentence: "Kiran Das's viva lists the same examiner twice.",
     badCells: ['10:00-A-102'],
     cells: {
@@ -43,7 +44,7 @@ const RULES: Array<RuleCase> = [
   {
     number: '03',
     rule: 'No student, examiner or room in two places in one slot.',
-    code: 'EXAMINER_BUSY',
+    conflictLabel: 'Conflict: examiner in two vivas',
     sentence: 'Dr. Nair is in two vivas on Tue 10:00.',
     badCells: ['10:00-A-101', '10:00-A-102'],
     cells: {
@@ -56,7 +57,7 @@ const RULES: Array<RuleCase> = [
   {
     number: '04',
     rule: 'The guide never examines their own student.',
-    code: 'OWN_GUIDE',
+    conflictLabel: 'Conflict: student examined by guide',
     sentence: "Dr. Rao is Ishita Banerjee's guide and can't examine them.",
     badCells: ['10:30-A-101'],
     cells: {
@@ -69,9 +70,10 @@ const RULES: Array<RuleCase> = [
   {
     number: '05',
     rule: 'Everyone and the room is available in that slot.',
-    code: 'ROOM_UNAVAILABLE',
+    conflictLabel: 'Conflict: room closed',
     sentence: 'Room A-102 is closed on Tue 10:30.',
     badCells: ['10:30-A-102'],
+    roomClosed: true,
     cells: {
       '10:00-A-101': { student: '23CS012 Ananya Sen', examiners: 'Nair, Iyer' },
       '10:00-A-102': { student: '23CS019 Kiran Das', examiners: 'Patel, Roy' },
@@ -82,7 +84,7 @@ const RULES: Array<RuleCase> = [
   {
     number: '06',
     rule: 'No examiner is over their daily limit.',
-    code: 'DAILY_LIMIT',
+    conflictLabel: 'Conflict: over daily limit',
     sentence: 'Dr. Kulkarni has 5 vivas on Tuesday, over the limit of 4.',
     badCells: ['10:30-A-102'],
     cells: {
@@ -95,7 +97,7 @@ const RULES: Array<RuleCase> = [
   {
     number: '07',
     rule: "At least one examiner covers the student's subject, unless switched off.",
-    code: 'NO_SUBJECT_MATCH',
+    conflictLabel: 'Conflict: no subject match',
     sentence: 'Neither examiner covers Robotics.',
     badCells: ['10:00-A-102'],
     cells: {
@@ -108,7 +110,7 @@ const RULES: Array<RuleCase> = [
   {
     number: '08',
     rule: 'Only active people and rooms are used.',
-    code: 'NOT_ACTIVE',
+    conflictLabel: 'Conflict: student withdrawn',
     sentence: 'This student has withdrawn.',
     badCells: ['10:30-A-101'],
     cells: {
@@ -130,41 +132,43 @@ export function RulesSection() {
   return (
     <section id="rules" className={styles.sectionSheet}>
       <div className={styles.sectionInner}>
-        <div className={styles.sectionHead}>
-          <h2 className={styles.sectionTitle}>Eight hard rules, checked everywhere.</h2>
-          <p className={styles.sectionLead}>
-            One function checks every timetable after each solve, manual edit and restore.
-            PostgreSQL also refuses double-booked students, rooms and examiners.
-          </p>
-        </div>
-
         <div className={styles.rulesLayout}>
-          <ol className={styles.rulesList}>
-            {RULES.map((item, idx) => {
-              const active = selected === idx;
-              return (
-                <li key={item.number} className={styles.ruleRow}>
-                  <button
-                    type="button"
-                    aria-pressed={active}
-                    className={[styles.ruleButton, active ? styles.ruleButtonActive : '']
-                      .filter(Boolean)
-                      .join(' ')}
-                    onMouseEnter={() => setSelected(idx)}
-                    onFocus={() => setSelected(idx)}
-                    onClick={() => setSelected(idx)}
-                  >
-                    <span className={styles.ruleNum}>{item.number}</span>
-                    <span className={styles.ruleText}>{item.rule}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
+          <div>
+            <div className={styles.rulesIntro}>
+              <h2 className={styles.sectionTitle}>Eight hard rules, checked everywhere.</h2>
+              <p className={styles.sectionLead}>
+                One function checks every timetable after each solve, manual edit and restore.
+                PostgreSQL also refuses double-booked students, rooms and examiners.
+              </p>
+            </div>
+
+            <ol className={styles.rulesList}>
+              {RULES.map((item, idx) => {
+                const active = selected === idx;
+                return (
+                  <li key={item.number} className={styles.ruleRow}>
+                    <button
+                      type="button"
+                      aria-pressed={active}
+                      className={[styles.ruleButton, active ? styles.ruleButtonActive : '']
+                        .filter(Boolean)
+                        .join(' ')}
+                      onMouseEnter={() => setSelected(idx)}
+                      onFocus={() => setSelected(idx)}
+                      onClick={() => setSelected(idx)}
+                    >
+                      <span className={styles.ruleNum}>{item.number}</span>
+                      <span className={styles.ruleText}>{item.rule}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
 
           <div className={styles.rulePreview}>
             <div className={styles.rulePreviewHead}>
-              <span className={styles.rulePreviewCode}>Conflict: {current.code}</span>
+              <span className={styles.rulePreviewLabel}>{current.conflictLabel}</span>
               <span className={styles.rulePreviewSentence}>{current.sentence}</span>
             </div>
 
@@ -189,7 +193,7 @@ export function RulesSection() {
                         className={[
                           styles.miniSlotCell,
                           isBad ? styles.miniCellConflict : '',
-                          current.code === 'ROOM_UNAVAILABLE' && isBad ? 'hatch' : '',
+                          current.roomClosed && isBad ? 'hatch' : '',
                         ]
                           .filter(Boolean)
                           .join(' ')}
@@ -207,7 +211,7 @@ export function RulesSection() {
                         <span className={styles.miniMeta}>{cell.examiners}</span>
                         {isBad ? (
                           <span className={styles.miniConflictLine}>
-                            <OctagonAlert size={12} strokeWidth={1.5} aria-hidden="true" />
+                            <OctagonAlert size={13} strokeWidth={1.5} aria-hidden="true" />
                             <span>Rule {current.number}</span>
                           </span>
                         ) : null}
@@ -219,7 +223,7 @@ export function RulesSection() {
             </div>
 
             <p className={styles.ruleNote}>
-              Hover or focus any rule to inspect the booking that breaks it.
+              Select any rule to see the booking that breaks it.
             </p>
           </div>
         </div>

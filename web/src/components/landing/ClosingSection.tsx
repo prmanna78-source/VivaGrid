@@ -10,7 +10,7 @@ export function ClosingSection() {
         </h2>
         <p className={styles.closingLead}>
           One click opens an example round with a solved timetable, real conflicts to trigger and
-          a 24-hour sandbox of your own.
+          a 24-hour demo round of your own.
         </p>
         <DemoButton size="large" inlineStatus />
       </div>

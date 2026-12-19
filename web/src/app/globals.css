@@ -11,16 +11,20 @@
   --rule-strong: rgb(20 35 79 / 0.4);
   --marker: #ffe14a;
   --marker-wash: #fff2ae;
-  --marker-side: #dec01e;
-  --marker-front: #b59208;
   --correction: #b8281a;
   --correction-wash: #fbe4e0;
   --correction-text: #9e1f13;
   --correction-side: #961e13;
   --correction-front: #78150c;
   --block-top: #fcfdfd;
-  --block-side: #b2bfd0;
-  --block-front: #8797b0;
+  --block-left: #8d9bb8;
+  --block-front: #4b5c87;
+  --block-right: #6d7ea6;
+  --block-back: #b4bfd4;
+  --marker-left: #e5c324;
+  --marker-front: #b59107;
+  --marker-right: #cfb017;
+  --marker-back: #f5d842;
   --block-ink-side: #20346e;
   --block-ink-front: #0d1839;
 

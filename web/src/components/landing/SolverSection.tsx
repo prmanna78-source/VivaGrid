@@ -3,15 +3,15 @@ import styles from './landing.module.css';
 interface BenchmarkRow {
   students: number;
   timeS: number;
-  scheduled: string;
+  placed: string;
   proven: boolean;
 }
 
 const BENCHMARK: Array<BenchmarkRow> = [
-  { students: 30, timeS: 0.9, scheduled: '28 of 30', proven: true },
-  { students: 60, timeS: 10.2, scheduled: '60 of 60', proven: false },
-  { students: 100, timeS: 10.8, scheduled: '100 of 100', proven: false },
-  { students: 150, timeS: 11.7, scheduled: '150 of 150', proven: false },
+  { students: 30, timeS: 0.9, placed: '28 of 30 placed', proven: true },
+  { students: 60, timeS: 10.2, placed: '60 of 60 placed', proven: false },
+  { students: 100, timeS: 10.8, placed: '100 of 100 placed', proven: false },
+  { students: 150, timeS: 11.7, placed: '150 of 150 placed', proven: false },
 ];
 
 const GOALS = [
@@ -33,63 +33,65 @@ export function SolverSection() {
   return (
     <section id="solver" className={styles.section}>
       <div className={styles.sectionInner}>
-        <div className={styles.sectionHead}>
-          <h2 className={styles.sectionTitle}>Ten-second solver, honest about its limits.</h2>
+        <div className={styles.solverTop}>
+          <h2 className={styles.sectionTitle}>Ten-second solver, with stated limits.</h2>
           <p className={styles.sectionLead}>
             OR-Tools CP-SAT runs in stages: place as many students as possible first, then optimise
-            for the chosen goal. Rounds cap at 150 students, 40 examiners, 10 rooms and 100 slots.
+            for one goal. Rounds cap at 150 students, 40 examiners, 10 rooms and 100 slots.
           </p>
         </div>
 
-        <div className={styles.solverGrid}>
-          <div className={styles.benchSheet}>
-            <table className={styles.benchTable}>
-              <thead>
-                <tr>
-                  <th className={styles.benchNum}>Students</th>
-                  <th className={styles.benchNum}>Scheduled</th>
-                  <th className={styles.benchNum}>Time</th>
-                  <th>Solve bar</th>
-                  <th>Result</th>
-                </tr>
-              </thead>
-              <tbody>
-                {BENCHMARK.map((row) => {
-                  const pct = Math.min(100, Math.round((row.timeS / 12) * 100));
-                  return (
-                    <tr key={row.students}>
-                      <td className={styles.benchNum}>{row.students}</td>
-                      <td className={styles.benchNum}>{row.scheduled}</td>
-                      <td className={styles.benchNum}>{row.timeS.toFixed(1)} s</td>
-                      <td>
-                        <div className={styles.benchBarTrack} aria-hidden="true">
-                          <div
-                            className={row.proven ? styles.benchBarFill : styles.benchBarFillCap}
-                            style={{ width: `${pct}%` }}
-                          />
-                        </div>
-                      </td>
-                      <td>{row.proven ? 'Proven best' : 'Best found in time'}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-            <p className={styles.benchCaption}>
-              Measured with the benchmark script (10 s solver budget per round). Larger rounds
-              return the best valid timetable found before the clock stops rather than a mathematical
-              proof.
-            </p>
+        <div className={styles.benchSheet}>
+          <div className={styles.benchHeaderRow}>
+            <span>Round size</span>
+            <span>Solve time against the 10 s limit</span>
+            <span style={{ textAlign: 'right' }}>Time</span>
+            <span>Outcome</span>
           </div>
 
-          <div className={styles.goalsList}>
-            {GOALS.map((goal) => (
-              <div key={goal.name} className={styles.goalRow}>
-                <h3 className={styles.goalName}>{goal.name}</h3>
-                <p className={styles.goalDesc}>{goal.desc}</p>
+          {BENCHMARK.map((row, idx) => {
+            const pct = Math.min(100, Math.round((row.timeS / 12.5) * 100));
+            return (
+              <div key={row.students} className={styles.benchRow}>
+                <div className={styles.benchSize}>
+                  <span className={styles.benchStudents}>{row.students} students</span>
+                  <span className={styles.benchPlaced}>{row.placed}</span>
+                </div>
+
+                <div className={styles.benchTrack}>
+                  <div className={styles.benchLimitLine} aria-hidden="true">
+                    {idx === 0 ? <span className={styles.benchLimitTag}>10 s limit</span> : null}
+                  </div>
+                  <div
+                    className={[styles.benchBar, row.proven ? '' : styles.benchBarCapped]
+                      .filter(Boolean)
+                      .join(' ')}
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
+
+                <span className={styles.benchTime}>{row.timeS.toFixed(1)} s</span>
+                <span className={styles.benchStatus}>
+                  {row.proven ? 'Proven best' : 'Best found in time'}
+                </span>
               </div>
-            ))}
-          </div>
+            );
+          })}
+
+          <p className={styles.benchCaption}>
+            Measured with the benchmark script using a 10 s solver budget per round. Larger rounds
+            return the best valid timetable found before the clock stops rather than a mathematical
+            proof.
+          </p>
+        </div>
+
+        <div className={styles.goalsRow}>
+          {GOALS.map((goal) => (
+            <div key={goal.name} className={styles.goalCol}>
+              <h3 className={styles.goalName}>{goal.name}</h3>
+              <p className={styles.goalDesc}>{goal.desc}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

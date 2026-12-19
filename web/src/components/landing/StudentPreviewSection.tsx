@@ -10,17 +10,37 @@ export function StudentPreviewSection() {
   const [calendarCopied, setCalendarCopied] = useState(false);
 
   return (
-    <section id="student-view" className={styles.sectionSheet}>
-      <div className={styles.sectionInner}>
-        <div className={styles.sectionHead}>
+    <section id="student-view" className={styles.studentSection}>
+      <div className={styles.studentInner}>
+        <div className={styles.studentCopyCol}>
           <h2 className={styles.sectionTitle}>What a student sees.</h2>
           <p className={styles.sectionLead}>
             Each student and examiner opens their own phone-width page through a private link,
             without a password or account.
           </p>
+
+          <ul className={styles.studentBullets}>
+            <li>
+              <strong>Private links stay out of logs.</strong> The personal token sits after the
+              hash in the URL fragment, so browsers never send it in page requests.
+            </li>
+            <li>
+              <strong>Subscribable calendar feed.</strong> Every student viva keeps one stable
+              calendar identifier, so a repaired time updates the existing entry instead of
+              creating a duplicate.
+            </li>
+            <li>
+              <strong>Reschedule requests.</strong> Saying you cannot make a slot removes it from
+              your availability and queues a request for the coordinator to repair.
+            </li>
+            <li>
+              <strong>Only affected people hear about changes.</strong> Notices carry the exact
+              before and after slot, room and examiners.
+            </li>
+          </ul>
         </div>
 
-        <div className={styles.studentLayout}>
+        <div className={styles.phoneWrap}>
           <div className={styles.phoneSheet} aria-label="Example student private page">
             <div className={styles.phoneTop}>
               <span className={styles.phoneBrand}>VivaGrid</span>
@@ -73,28 +93,6 @@ export function StudentPreviewSection() {
                 Now: Tue 22 Dec, 15:30, Lab 2
               </p>
             </div>
-          </div>
-
-          <div className={styles.studentCopy}>
-            <ul className={styles.studentBullets}>
-              <li>
-                <strong>Private links stay out of logs.</strong> The personal token sits after the
-                hash in the URL fragment, so browsers never send it in page requests.
-              </li>
-              <li>
-                <strong>Subscribable calendar feed.</strong> Every student viva keeps one stable
-                calendar identifier, so a repaired time updates the existing entry instead of
-                creating a duplicate.
-              </li>
-              <li>
-                <strong>One-tap reschedule requests.</strong> Saying you cannot make a slot removes
-                it from your availability and queues a request for the coordinator to repair.
-              </li>
-              <li>
-                <strong>Only affected people hear about changes.</strong> Notices carry the exact
-                before and after slot, room and examiners.
-              </li>
-            </ul>
           </div>
         </div>
       </div>
