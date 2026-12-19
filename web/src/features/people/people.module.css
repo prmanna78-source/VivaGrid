@@ -1,0 +1,479 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet {
+  background-color: var(--sheet);
+  border: 1px solid var(--rule);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--rule);
+  min-height: 46px;
+}
+
+.toolbarRight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.searchInput {
+  min-width: 180px;
+  max-width: 260px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-control);
+  background-color: var(--sheet);
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.searchInput::placeholder {
+  color: var(--ink-faint);
+}
+
+.toggleLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.toggleLabel input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--ink);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.table th {
+  text-align: left;
+  padding: 10px 16px;
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule-strong);
+  white-space: nowrap;
+  background-color: var(--sheet);
+}
+
+.table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background-color: rgb(20 35 79 / 0.025);
+}
+
+.rowInactive {
+  color: var(--ink-faint);
+  background-color: rgb(20 35 79 / 0.03);
+}
+
+.codeCell {
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+.dataCell {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+.nameCell {
+  font-weight: 500;
+}
+
+.muted {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+}
+
+.warningText {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--correction-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.contactStack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.subjectList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.table th.actionsCell,
+.actionsCell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.rowActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.formNote {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.dialogFooterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.dialogFooterEnd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* Availability painter */
+
+.painterHint {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+
+.painterLegend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.legendItems {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.legendSwatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatchBox {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--r-cell);
+  border: 1px solid var(--rule-strong);
+  display: inline-block;
+}
+
+.swatchOpen {
+  background-color: var(--ink);
+  border-color: var(--ink);
+}
+
+.swatchClosed {
+  background-color: var(--sheet);
+}
+
+.painterDays {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 52vh;
+  overflow-y: auto;
+  padding-right: 4px;
+  user-select: none;
+}
+
+.dayBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dayHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dayTitle {
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+
+.dayActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slotGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 6px;
+}
+
+.slotCell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-cell);
+  background-color: var(--sheet);
+  color: var(--ink);
+  font-family: var(--font-data);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.slotCell:hover {
+  border-color: var(--ink);
+}
+
+.slotCellOpen {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--sheet);
+}
+
+.slotCellOpen:hover {
+  background-color: var(--ink-deep);
+}
+
+.slotState {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.saveBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--desk);
+}
+
+.saveBarDirty {
+  background-color: var(--marker-wash);
+  border-color: var(--ink);
+}
+
+.saveBarText {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* CSV import */
+
+.importControls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.importRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fileInputWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fileInput {
+  padding: 8px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-control);
+  background-color: var(--sheet);
+  font-size: 0.875rem;
+}
+
+.importSummary {
+  padding: 10px 12px;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--desk);
+  font-size: 0.875rem;
+}
+
+.importSummarySaved {
+  background-color: var(--marker-wash);
+  border-color: var(--ink);
+}
+
+.importSummaryError {
+  background-color: var(--correction-wash);
+  border-color: var(--correction);
+  color: var(--correction-text);
+}
+
+.issueSection {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.issueTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.issueTableWrap {
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--rule);
+}
+
+/* Links panel */
+
+.linkFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.linkUrl {
+  display: inline-block;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-data);
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  vertical-align: middle;
+}
+
+.filterGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.filterButtonActive {
+  background-color: var(--ink);
+  color: var(--sheet);
+  border-color: var(--ink);
+}
+
+@media (max-width: 680px) {
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    padding: 0 12px;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px 12px;
+  }
+
+  .searchInput {
+    max-width: none;
+    width: 100%;
+  }
+
+  .linkUrl {
+    max-width: 160px;
+  }
+}
