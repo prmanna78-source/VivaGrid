@@ -474,6 +474,7 @@ export function HeroSection() {
     return () => {
       if (rafIdRef.current) {
         window.cancelAnimationFrame(rafIdRef.current);
+        rafIdRef.current = 0;
       }
       if (switchTimerRef.current !== null) {
         window.clearTimeout(switchTimerRef.current);
