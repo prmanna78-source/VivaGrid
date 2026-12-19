@@ -36,9 +36,9 @@ export function WhatIfBar({
         ? `room:${activeRooms[0].id}`
         : '';
 
-  const [target, setTarget] = useState('');
+  const [target, setTarget] = useState(defaultTarget);
   const [action, setAction] = useState<'unavailable' | 'withdrawn'>('unavailable');
-  const [dayKey, setDayKey] = useState('');
+  const [dayKey, setDayKey] = useState(days[0]?.key ?? '');
   const [fromSlotId, setFromSlotId] = useState<number>(0);
   const [toSlotId, setToSlotId] = useState<number>(0);
 

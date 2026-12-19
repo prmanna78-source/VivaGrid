@@ -134,10 +134,39 @@ export function fullExaminerNames(
     .join(', ');
 }
 
-export function primaryMoveKind(kinds: ReadonlyArray<string>): 'Room' | 'Examiner' | 'Time' {
-  if (kinds.includes('room')) {return 'Room';}
-  if (kinds.includes('examiner')) {return 'Examiner';}
-  return 'Time';
+export function moveKindLabels(
+  move: Pick<Move, 'kinds' | 'before' | 'after'>,
+): Array<'Time' | 'Room' | 'Examiners'> {
+  const labels: Array<'Time' | 'Room' | 'Examiners'> = [];
+  if (move.before && move.after) {
+    if (move.before.slot_id !== move.after.slot_id) {labels.push('Time');}
+    if (move.before.room_id !== move.after.room_id) {labels.push('Room');}
+    if (move.before.examiner_ids.join(',') !== move.after.examiner_ids.join(',')) {
+      labels.push('Examiners');
+    }
+  }
+  if (labels.length > 0) {return labels;}
+  if (move.kinds.includes('time')) {labels.push('Time');}
+  if (move.kinds.includes('room')) {labels.push('Room');}
+  if (move.kinds.includes('examiner') || move.kinds.includes('examiners')) {
+    labels.push('Examiners');
+  }
+  return labels.length > 0 ? labels : ['Time'];
+}
+
+export function formatGoalProgress(goal: Goal): string {
+  if (goal === 'fewest_days') {return 'Optimising for the fewest examiner days';}
+  if (goal === 'earliest') {return 'Optimising to finish earliest';}
+  return 'Optimising for the fairest load';
+}
+
+export function slugifyRoundName(name: string): string {
+  const slug = name
+    .toLowerCase()
+    .trim()
+    .replaceAll(/[^a-z0-9]+/g, '-')
+    .replaceAll(/^-+|-+$/g, '');
+  return slug || 'round';
 }
 
 export function formatBookingLocation(

@@ -107,7 +107,7 @@ export function StudentTable({
                 </td>
                 <td>
                   {student.submitted_at ? (
-                    <Chip tone="published">Submitted</Chip>
+                  <span className={styles.submittedText}>Submitted</span>
                   ) : (
                     <Chip tone="neutral">Not set</Chip>
                   )}
@@ -247,7 +247,7 @@ export function ExaminerTable({
               </td>
               <td>
                 {examiner.submitted_at ? (
-                  <Chip tone="published">Submitted</Chip>
+                  <span className={styles.submittedText}>Submitted</span>
                 ) : (
                   <Chip tone="neutral">Not set</Chip>
                 )}

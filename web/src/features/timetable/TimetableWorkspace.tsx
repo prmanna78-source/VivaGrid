@@ -20,6 +20,7 @@ import {
   useTimetables,
 } from '@/lib/api/hooks';
 import type { Unscheduled } from '@/lib/api/types';
+import { formatIstDayKey } from '@/lib/time';
 import { ChangesTable } from './ChangesTable';
 import { InspectorPanel } from './InspectorPanel';
 import { LedgerStrip } from './LedgerStrip';
@@ -97,6 +98,17 @@ export function TimetableWorkspace({ roundId }: TimetableWorkspaceProps) {
   const slotsMap = useMemo(() => buildSlotMap(round?.slots ?? []), [round?.slots]);
   const days = useMemo(() => groupSlotsByDay(round?.slots ?? []), [round?.slots]);
 
+  const bookingsByDay = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const booking of timetable?.bookings ?? []) {
+      const slot = slotsMap.get(booking.slot_id);
+      if (!slot) {continue;}
+      const key = formatIstDayKey(slot.start_at);
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    return counts;
+  }, [slotsMap, timetable?.bookings]);
+
   const actions = useTimetableActions({
     roundId,
     timetable,
@@ -104,7 +116,10 @@ export function TimetableWorkspace({ roundId }: TimetableWorkspaceProps) {
     liveSummary,
     activeStudentsCount: activeStudents.length,
     studentsMap,
-    onSelectNumber: setSelectedNumber,
+    onSelectNumber: (number) => {
+      setSelectedNumber(number);
+      setSelectedDayKey('');
+    },
     onClearSelection: () => setSelectedStudentId(null),
     onAnnounce: setLiveAnnouncement,
   });
@@ -181,7 +196,8 @@ export function TimetableWorkspace({ roundId }: TimetableWorkspaceProps) {
 
   const isDraft = timetable?.status === 'draft';
   const isPreview = Boolean(isDraft && timetable?.copied_from !== null);
-  const currentDay = days.find((d) => d.key === selectedDayKey) ?? days[0];
+  const firstBusyDay = days.find((day) => (bookingsByDay.get(day.key) ?? 0) > 0);
+  const currentDay = days.find((d) => d.key === selectedDayKey) ?? firstBusyDay ?? days[0];
   const daySlots = currentDay?.slots ?? [];
   const selectedBooking =
     timetable && selectedStudentId !== null
@@ -212,6 +228,7 @@ export function TimetableWorkspace({ roundId }: TimetableWorkspaceProps) {
     <div className={styles.sheet}>
       <TimetableHeader
         timetable={timetable}
+        round={round}
         liveSummary={liveSummary}
         isDraft={Boolean(isDraft)}
         isPreview={isPreview}
@@ -270,7 +287,11 @@ export function TimetableWorkspace({ roundId }: TimetableWorkspaceProps) {
                 ariaLabel="Round days"
                 value={currentDay?.key ?? ''}
                 onChange={setSelectedDayKey}
-                items={days.map((day) => ({ id: day.key, label: day.label }))}
+                items={days.map((day) => ({
+                  id: day.key,
+                  label: day.label,
+                  count: bookingsByDay.get(day.key) ?? 0,
+                }))}
               />
 
               <div className={styles.controlsRight}>

@@ -200,7 +200,7 @@
 
 .tabActive {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
   border-bottom-color: var(--ink);
 }
 

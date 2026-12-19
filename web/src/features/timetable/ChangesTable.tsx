@@ -2,7 +2,7 @@ import type { Examiner, Move, Room, Slot, Student } from '@/lib/api/types';
 import {
   formatBookingLocation,
   fullExaminerNames,
-  primaryMoveKind,
+  moveKindLabels,
 } from './helpers';
 import styles from './timetable.module.css';
 
@@ -39,13 +39,13 @@ export function ChangesTable({
           <tbody>
             {moves.map((move) => {
               const student = students.get(move.student_id);
-              const kind = primaryMoveKind(move.kinds);
+              const kinds = moveKindLabels(move);
               const beforeText =
-                kind === 'Examiner' && move.before
+                kinds.length === 1 && kinds[0] === 'Examiners' && move.before
                   ? fullExaminerNames(move.before.examiner_ids, examiners)
                   : formatBookingLocation(move.before, slots, rooms);
               const afterText =
-                kind === 'Examiner' && move.after
+                kinds.length === 1 && kinds[0] === 'Examiners' && move.after
                   ? fullExaminerNames(move.after.examiner_ids, examiners)
                   : formatBookingLocation(move.after, slots, rooms);
 
@@ -57,7 +57,7 @@ export function ChangesTable({
                     </span>
                     <span>{student?.name ?? 'Unknown student'}</span>
                   </td>
-                  <td>{kind}</td>
+                  <td>{kinds.join(', ')}</td>
                   <td>{beforeText}</td>
                   <td className="marked-static">{afterText}</td>
                 </tr>

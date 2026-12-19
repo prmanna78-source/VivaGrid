@@ -216,6 +216,7 @@ export function useTimetableActions({
         `/rounds/${roundId}/timetables/${timetable.number}/publish`,
         { method: 'POST' },
       );
+      onSelectNumber(published.number);
       setPublishOpen(false);
       await Promise.all([
         mutate(apiKeys.round(roundId)),

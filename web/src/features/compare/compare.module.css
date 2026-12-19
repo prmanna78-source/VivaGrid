@@ -32,7 +32,7 @@
 .metricsTable th {
   text-align: left;
   padding: 10px 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-soft);
   border-bottom: 1px solid var(--rule-strong);
   white-space: nowrap;
@@ -102,7 +102,7 @@
 .table th {
   text-align: left;
   padding: 10px 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-soft);
   border-bottom: 1px solid var(--rule-strong);
   white-space: nowrap;

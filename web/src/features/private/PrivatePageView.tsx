@@ -39,6 +39,51 @@ function getServerHashToken(): string | null {
   return null;
 }
 
+function calendarPath(calendarUrl: string): string {
+  const url = new URL(calendarUrl, 'http://calendar.local');
+  return `${url.pathname}${url.search}`;
+}
+
+interface CalendarActionsProps {
+  calendarUrl: string;
+  hasBookings: boolean;
+  copied: boolean;
+  onCopy: () => void;
+}
+
+function CalendarActions({
+  calendarUrl,
+  hasBookings,
+  copied,
+  onCopy,
+}: CalendarActionsProps) {
+  return (
+    <>
+      <div className={styles.calendarActions}>
+        <Button
+          variant="secondary"
+          className={styles.calendarButton}
+          onClick={onCopy}
+        >
+          {copied ? 'Calendar link copied' : 'Copy calendar link'}
+        </Button>
+        {hasBookings ? (
+          <a
+            className={styles.calendarButton}
+            href={calendarPath(calendarUrl)}
+            download="my-vivas.ics"
+          >
+            Download .ics
+          </a>
+        ) : null}
+      </div>
+      <p className={styles.calendarNote}>
+        Paste the link into your calendar app and it will follow changes, though that can take a few hours. The downloaded file won&apos;t update.
+      </p>
+    </>
+  );
+}
+
 export function PrivatePageView() {
   const toast = useToast();
   const token = useSyncExternalStore(subscribeHash, getHashToken, getServerHashToken);
@@ -335,15 +380,14 @@ export function PrivatePageView() {
                   </dd>
                 </dl>
                 <div className={styles.actionsRow}>
-                  <Button
-                    variant="secondary"
-                    className={styles.touchButton}
-                    onClick={() => {
+                  <CalendarActions
+                    calendarUrl={data.calendar_url}
+                    hasBookings={data.bookings.length > 0}
+                    copied={copiedCalendar}
+                    onCopy={() => {
                       void handleCopyCalendar();
                     }}
-                  >
-                    {copiedCalendar ? 'Calendar link copied' : 'Add to calendar'}
-                  </Button>
+                  />
                   {openRequestSlotIds.has(booking.slot_id) ? (
                     <Chip tone="marked">Request sent</Chip>
                   ) : (
@@ -359,9 +403,6 @@ export function PrivatePageView() {
                     </Button>
                   )}
                 </div>
-                <p className={styles.calendarNote}>
-                  Your calendar app may take hours to update. This page is always current.
-                </p>
               </div>
             ))
           ) : (
@@ -411,20 +452,14 @@ export function PrivatePageView() {
                   })}
                 </div>
               ))}
-              <div className={styles.actionsRow}>
-                <Button
-                  variant="secondary"
-                  className={styles.touchButton}
-                  onClick={() => {
-                    void handleCopyCalendar();
-                  }}
-                >
-                  {copiedCalendar ? 'Calendar link copied' : 'Add to calendar'}
-                </Button>
-              </div>
-              <p className={styles.calendarNote}>
-                Your calendar app may take hours to update. This page is always current.
-              </p>
+              <CalendarActions
+                calendarUrl={data.calendar_url}
+                hasBookings={data.bookings.length > 0}
+                copied={copiedCalendar}
+                onCopy={() => {
+                  void handleCopyCalendar();
+                }}
+              />
             </>
           )}
         </section>

@@ -4,16 +4,18 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Button, Chip, ErrorNote } from '@/components/ui';
 import type { ErrorLike } from '@/components/ui';
-import type { Goal, Timetable, TimetableSummary } from '@/lib/api/types';
+import type { Goal, RoundDetail, Timetable, TimetableSummary } from '@/lib/api/types';
 import {
   GOAL_OPTIONS,
   formatElapsedClock,
-  formatGoalName,
+  formatGoalProgress,
+  slugifyRoundName,
 } from './helpers';
 import styles from './timetable.module.css';
 
 export interface TimetableHeaderProps {
   timetable: Timetable | undefined;
+  round: RoundDetail;
   liveSummary: TimetableSummary | null;
   isDraft: boolean;
   isPreview: boolean;
@@ -36,6 +38,7 @@ export interface TimetableHeaderProps {
 
 export function TimetableHeader({
   timetable,
+  round,
   liveSummary,
   isDraft,
   isPreview,
@@ -57,6 +60,13 @@ export function TimetableHeader({
 }: TimetableHeaderProps) {
   const [generateMenuOpen, setGenerateMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const exportsLiveTimetable = Boolean(
+    timetable && isDraft && liveSummary && timetable.number !== liveSummary.number,
+  );
+  const calendarTitle = exportsLiveTimetable
+    ? 'Export the live timetable calendar'
+    : 'Export the published timetable calendar';
+  const calendarFilename = `vivagrid-${slugifyRoundName(round.name)}.ics`;
 
   useEffect(() => {
     if (!generateMenuOpen) {return;}
@@ -92,7 +102,7 @@ export function TimetableHeader({
             <div className={styles.solvingStage}>
               {solvingElapsed < 2
                 ? 'Placing as many students as possible'
-                : `Optimising for the ${formatGoalName(activeGoal).toLowerCase()} load`}
+                : formatGoalProgress(activeGoal)}
             </div>
           </div>
         </div>
@@ -200,6 +210,17 @@ export function TimetableHeader({
         </div>
 
         <div className={styles.topBarActions}>
+          {round.live_timetable_id !== null ? (
+            <a
+              className={styles.calendarLink}
+              href={`/api/rounds/${round.id}/calendar.ics`}
+              download={calendarFilename}
+              aria-label={exportsLiveTimetable ? 'Export live timetable calendar' : 'Export calendar'}
+              title={calendarTitle}
+            >
+              Export calendar
+            </a>
+          ) : null}
           <div className={styles.generateGroup} ref={menuRef}>
             <Button
               variant="secondary"

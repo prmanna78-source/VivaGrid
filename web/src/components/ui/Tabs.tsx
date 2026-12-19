@@ -54,6 +54,7 @@ export function Tabs({ items, value, onChange, ariaLabel }: TabsProps) {
             type="button"
             role="tab"
             aria-selected={active}
+            aria-label={item.count === undefined ? item.label : `${item.label} (${item.count} bookings)`}
             tabIndex={active ? 0 : -1}
             className={[styles.tab, active ? styles.tabActive : ''].filter(Boolean).join(' ')}
             onClick={() => onChange(item.id)}

@@ -23,16 +23,8 @@ import {
 } from '@/lib/api/hooks';
 import type { Booking, Compare, TimetableSummary } from '@/lib/api/types';
 import { formatIstDateTime } from '@/lib/time';
+import { moveKindLabels } from '@/features/timetable/helpers';
 import styles from './compare.module.css';
-
-const KIND_LABELS: Record<string, string> = {
-  slot: 'Slot',
-  room: 'Room',
-  examiner: 'Examiner',
-  examiners: 'Examiners',
-  added: 'Added',
-  removed: 'Removed',
-};
 
 function toError(error: unknown): ApiError {
   if (error instanceof ApiError) {
@@ -212,6 +204,11 @@ export function ComparePage({ roundId }: { roundId: string }) {
           <Empty
             title="Need at least two timetables to compare"
             description="Generate or repair a timetable first. You need two saved timetables to compare."
+            actions={
+              <Button variant="primary" onClick={() => router.push(`/rounds/${roundId}`)}>
+                Go to Timetable
+              </Button>
+            }
           />
         ) : null}
 
@@ -355,9 +352,9 @@ export function ComparePage({ roundId }: { roundId: string }) {
                                 </td>
                                 <td>
                                   <div className={styles.kindList}>
-                                    {change.kinds.map((kind) => (
+                                    {moveKindLabels(change).map((kind) => (
                                       <Chip key={kind} tone="marked">
-                                        {KIND_LABELS[kind] ?? kind}
+                                        {kind}
                                       </Chip>
                                     ))}
                                   </div>

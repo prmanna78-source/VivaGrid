@@ -78,7 +78,7 @@
 .vivaDay {
   font-family: var(--font-display);
   font-size: 2.5rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -173,6 +173,36 @@
   flex-direction: column;
   gap: 8px;
   margin-top: 14px;
+}
+
+.calendarActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.calendarButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 140px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-control);
+  background-color: var(--sheet);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.calendarButton:hover {
+  background-color: var(--desk);
+  border-color: var(--ink);
 }
 
 .touchButton {

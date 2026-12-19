@@ -19,7 +19,7 @@
 .table th {
   text-align: left;
   padding: 10px 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-soft);
   border-bottom: 1px solid var(--rule-strong);
   white-space: nowrap;
@@ -47,6 +47,12 @@
   font-family: var(--font-data);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.table th.numCol,
+.table td.numCol {
+  padding-inline: 12px;
+  text-align: right;
 }
 
 .statusCell {
