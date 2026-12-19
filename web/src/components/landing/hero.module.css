@@ -122,13 +122,13 @@
 
 .boardPlane {
   position: absolute;
-  top: 24px;
-  left: -44px;
+  top: 84px;
+  left: 120px;
   width: 760px;
   padding: 16px 18px 20px;
   background-color: var(--sheet);
   border: 1px solid var(--rule-strong);
-  box-shadow: 24px 36px 0 rgb(20 35 79 / 0.16);
+  box-shadow: 24px 36px 0 color-mix(in srgb, var(--ink) 16%, transparent);
   transform-origin: 26% 18%;
   transform-style: preserve-3d;
   transform: rotateX(calc(50deg + var(--tilt-y, 0deg)))
@@ -178,13 +178,13 @@
   height: 48px;
   border: 1px solid var(--rule);
   border-radius: var(--r-cell);
-  background-color: rgb(20 35 79 / 0.03);
+  background-color: color-mix(in srgb, var(--ink) 3%, transparent);
   transform-style: preserve-3d;
 }
 
 .slotSocketDotted {
   border: 1.5px dashed var(--ink);
-  background-color: rgb(255 225 74 / 0.18);
+  background-color: color-mix(in srgb, var(--marker) 18%, transparent);
 }
 
 .socketNote {

@@ -1,32 +1,32 @@
 :root {
   color-scheme: only light;
-  --desk: #e4e8e8;
-  --desk-deep: #d5dbdc;
-  --sheet: #fcfdfd;
-  --ink: #14234f;
-  --ink-soft: #48547a;
-  --ink-faint: #626c8c;
-  --ink-deep: #0e193a;
-  --rule: rgb(20 35 79 / 0.16);
-  --rule-strong: rgb(20 35 79 / 0.4);
-  --marker: #ffe14a;
-  --marker-wash: #fff2ae;
-  --correction: #b8281a;
-  --correction-wash: #fbe4e0;
-  --correction-text: #9e1f13;
-  --correction-side: #961e13;
-  --correction-front: #78150c;
-  --block-top: #fcfdfd;
-  --block-left: #8d9bb8;
-  --block-front: #4b5c87;
-  --block-right: #6d7ea6;
-  --block-back: #b4bfd4;
-  --marker-left: #e5c324;
-  --marker-front: #b59107;
-  --marker-right: #cfb017;
-  --marker-back: #f5d842;
-  --block-ink-side: #20346e;
-  --block-ink-front: #0d1839;
+  --desk: #e6efe4;
+  --desk-deep: #d2e0d0;
+  --sheet: #fbfdfa;
+  --ink: #0c3b2a;
+  --ink-soft: #3f6152;
+  --ink-faint: #587567;
+  --ink-deep: #06261a;
+  --rule: rgb(12 59 42 / 0.16);
+  --rule-strong: rgb(12 59 42 / 0.42);
+  --marker: #ff8a5b;
+  --marker-wash: #ffd2bb;
+  --correction: #b0124a;
+  --correction-wash: #fbdfe9;
+  --correction-text: #960f3f;
+  --correction-side: #8c0d3a;
+  --correction-front: #6e092d;
+  --block-top: #fbfdfa;
+  --block-left: #a9c4b3;
+  --block-front: #5d8a73;
+  --block-right: #82a894;
+  --block-back: #c6d9cc;
+  --marker-left: #e8703f;
+  --marker-front: #b84e24;
+  --marker-right: #d15f31;
+  --marker-back: #ffa680;
+  --block-ink-side: #14513b;
+  --block-ink-front: #06261a;
 
   --font-display: var(--font-display-face), "Noto Sans", system-ui, sans-serif;
   --font-ui: var(--font-ui-face), "Noto Sans", system-ui, sans-serif;
@@ -36,13 +36,13 @@
   --r-cell: 2px;
   --r-control: 4px;
   --r-pop: 6px;
-  --float: 0 10px 28px -8px rgb(20 35 79 / 0.28), 0 0 0 1px var(--rule-strong);
+  --float: 0 10px 28px -8px color-mix(in srgb, var(--ink) 28%, transparent), 0 0 0 1px var(--rule-strong);
   --ease: cubic-bezier(0.2, 0, 0, 1);
 
   --header-h: 64px;
   --app-header-h: 48px;
   --gutter: 24px;
-  --measure: 1360px;
+  --measure: none;
 }
 
 *,
@@ -55,13 +55,6 @@ html {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 }
 
 body {
@@ -114,7 +107,7 @@ textarea {
 .hatch {
   background-image: repeating-linear-gradient(
     135deg,
-    rgb(20 35 79 / 0.1) 0 1px,
+    color-mix(in srgb, var(--ink) 10%, transparent) 0 1px,
     transparent 1px 6px
   );
 }

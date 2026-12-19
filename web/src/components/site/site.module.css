@@ -154,7 +154,7 @@
 .footer {
   background-color: var(--ink);
   color: var(--sheet);
-  border-top: 1px solid rgb(252 253 253 / 0.16);
+  border-top: 1px solid color-mix(in srgb, var(--sheet) 16%, transparent);
 }
 
 .footerInner {
@@ -171,12 +171,12 @@
   grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
   gap: 32px;
   padding-bottom: 40px;
-  border-bottom: 1px solid rgb(252 253 253 / 0.18);
+  border-bottom: 1px solid color-mix(in srgb, var(--sheet) 18%, transparent);
 }
 
 .footerStack {
   max-width: 44ch;
-  color: rgb(252 253 253 / 0.78);
+  color: color-mix(in srgb, var(--sheet) 78%, transparent);
   font-size: 1rem;
   line-height: 1.5;
 }
@@ -184,7 +184,7 @@
 .footerColTitle {
   font-size: 0.875rem;
   font-weight: 600;
-  color: rgb(252 253 253 / 0.64);
+  color: color-mix(in srgb, var(--sheet) 64%, transparent);
   margin-bottom: 12px;
 }
 
@@ -239,7 +239,7 @@
   position: relative;
   aspect-ratio: 1;
   border-radius: 1px;
-  border: 1px solid rgb(252 253 253 / 0.08);
+  border: 1px solid color-mix(in srgb, var(--sheet) 8%, transparent);
 }
 
 .wordmarkCellOn {
@@ -248,8 +248,8 @@
 }
 
 .wordmarkSocket {
-  border: 1px dashed rgb(255 225 74 / 0.85);
-  background-color: rgb(255 225 74 / 0.12);
+  border: 1px dashed color-mix(in srgb, var(--marker) 85%, transparent);
+  background-color: color-mix(in srgb, var(--marker) 12%, transparent);
 }
 
 .wordmarkMoved {

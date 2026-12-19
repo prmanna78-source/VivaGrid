@@ -51,7 +51,7 @@
 }
 
 .buttonQuiet:hover:not(:disabled) {
-  background-color: rgb(20 35 79 / 0.06);
+  background-color: color-mix(in srgb, var(--ink) 6%, transparent);
 }
 
 .buttonDanger {
@@ -270,7 +270,7 @@
 }
 
 .dialog::backdrop {
-  background-color: rgb(20 35 79 / 0.36);
+  background-color: color-mix(in srgb, var(--ink) 36%, transparent);
 }
 
 .dialogHead {

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { ToastProvider } from '@/components/ui/Toast';
 import { dataFont, displayFont, uiFont } from './fonts';
+import { SmoothScroll } from '@/components/site/SmoothScroll';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${displayFont.variable} ${uiFont.variable} ${dataFont.variable}`}
     >
       <body>
+        <SmoothScroll />
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>

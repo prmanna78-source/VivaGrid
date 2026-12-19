@@ -100,12 +100,12 @@
 }
 
 .table tbody tr:hover {
-  background-color: rgb(20 35 79 / 0.025);
+  background-color: color-mix(in srgb, var(--ink) 2.5%, transparent);
 }
 
 .rowInactive {
   color: var(--ink-faint);
-  background-color: rgb(20 35 79 / 0.03);
+  background-color: color-mix(in srgb, var(--ink) 3%, transparent);
 }
 
 .codeCell {

@@ -11,7 +11,7 @@
 .sectionInk {
   background-color: var(--ink);
   color: var(--sheet);
-  border-bottom: 1px solid rgb(252 253 253 / 0.16);
+  border-bottom: 1px solid color-mix(in srgb, var(--sheet) 16%, transparent);
 }
 
 .sectionInner {
@@ -345,13 +345,13 @@
 .reasonsFactsRow {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  border-top: 1px solid rgb(252 253 253 / 0.24);
-  border-bottom: 1px solid rgb(252 253 253 / 0.24);
+  border-top: 1px solid color-mix(in srgb, var(--sheet) 24%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--sheet) 24%, transparent);
 }
 
 .reasonsFactCell {
   padding: 20px 18px;
-  border-right: 1px solid rgb(252 253 253 / 0.16);
+  border-right: 1px solid color-mix(in srgb, var(--sheet) 16%, transparent);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -368,7 +368,7 @@
 
 .reasonsFactLabel {
   font-size: 0.8125rem;
-  color: rgb(252 253 253 / 0.68);
+  color: color-mix(in srgb, var(--sheet) 68%, transparent);
 }
 
 .reasonsFactValue {
@@ -810,7 +810,7 @@
 .closingLead {
   max-width: 46ch;
   font-size: 1.1875rem;
-  color: rgb(252 253 253 / 0.82);
+  color: color-mix(in srgb, var(--sheet) 82%, transparent);
 }
 
 @media (max-width: 960px) {
@@ -878,7 +878,7 @@
   .reasonsFactCell:last-child {
     padding: 14px 0;
     border-right: 0;
-    border-bottom: 1px solid rgb(252 253 253 / 0.16);
+    border-bottom: 1px solid color-mix(in srgb, var(--sheet) 16%, transparent);
   }
 
   .reasonsFactCell:last-child {

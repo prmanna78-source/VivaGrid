@@ -11,13 +11,12 @@
   width: 100%;
   max-width: var(--measure);
   margin: 0 auto;
-  padding: 40px var(--gutter) 72px;
+  padding: 0 0 72px;
 }
 
 .sheet {
   background-color: var(--sheet);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-sheet);
+  border-bottom: 1px solid var(--rule);
 }
 
 .titleBand {

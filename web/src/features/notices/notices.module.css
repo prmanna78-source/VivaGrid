@@ -110,7 +110,7 @@
 .progressTrack {
   width: 100%;
   height: 6px;
-  background-color: rgb(20 35 79 / 0.12);
+  background-color: color-mix(in srgb, var(--ink) 12%, transparent);
   border-radius: var(--r-cell);
   overflow: hidden;
 }
