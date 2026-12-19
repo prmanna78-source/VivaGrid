@@ -1,15 +1,20 @@
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from sqlalchemy import text
 
-from vivagrid import errors, settings
+from vivagrid import access, errors, settings
 from vivagrid.database import Db
 
 settings.get()
 
 app = FastAPI(
-    title="VivaGrid", docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json"
+    title="VivaGrid",
+    docs_url="/api/docs",
+    redoc_url=None,
+    openapi_url="/api/openapi.json",
+    dependencies=[Depends(access.same_origin)],
 )
 errors.install(app)
+app.include_router(access.router)
 
 
 @app.get("/api/health")
