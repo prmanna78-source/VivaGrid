@@ -3,6 +3,7 @@ from sqlalchemy import text
 
 from vivagrid import (
     access,
+    availability,
     csv_import,
     demo,
     errors,
@@ -24,7 +25,7 @@ app = FastAPI(
     dependencies=[Depends(access.same_origin)],
 )
 errors.install(app)
-for area in (access, rounds, roster, csv_import, timetables, my_page, demo):
+for area in (access, rounds, roster, availability, csv_import, timetables, my_page, demo):
     app.include_router(area.router)
 
 

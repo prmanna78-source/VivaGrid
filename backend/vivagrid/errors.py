@@ -2,6 +2,7 @@ import logging
 import traceback
 import uuid
 from collections.abc import Awaitable, Callable
+from typing import ClassVar, Self
 
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
@@ -32,6 +33,19 @@ class Input(BaseModel):
         if isinstance(data, dict) and any(isinstance(v, str) and "\0" in v for v in data.values()):
             raise ValueError("Text can't contain NUL characters.")
         return data
+
+
+class Patch(Input):
+    """Base for partial updates. Null is refused unless the field is in `nullable`."""
+
+    nullable: ClassVar[frozenset[str]] = frozenset()
+
+    @model_validator(mode="after")
+    def _no_empty(self) -> Self:
+        for name in sorted(self.model_fields_set - self.nullable):
+            if getattr(self, name) is None:
+                raise ValueError(f"{name} can't be empty.")
+        return self
 
 
 def _answer(request: Request, error: AppError) -> JSONResponse:
