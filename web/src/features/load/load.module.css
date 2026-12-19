@@ -1,0 +1,170 @@
+.content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.selectField {
+  min-width: 220px;
+  flex: 0 1 280px;
+}
+
+.metricsRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.metricCell {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metricCell + .metricCell {
+  border-left: 1px solid var(--rule);
+}
+
+.metricValue {
+  font-family: var(--font-data);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.metricLabel {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--rule);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule-strong);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+  color: var(--ink);
+}
+
+.numCol {
+  text-align: right;
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sortButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sortButton:hover {
+  color: var(--ink);
+}
+
+.personMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mono {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+}
+
+.subtle {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.zeroCell {
+  color: var(--ink-faint);
+}
+
+.overLimit {
+  background-color: var(--correction-wash);
+  color: var(--correction-text);
+  font-weight: 600;
+}
+
+.totalCell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.barTrack {
+  width: 72px;
+  height: 6px;
+  background-color: rgb(20 35 79 / 0.1);
+  border-radius: var(--r-cell);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.barFill {
+  height: 100%;
+  background-color: var(--ink);
+}
+
+.totalValue {
+  min-width: 24px;
+  text-align: right;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .content {
+    padding: 14px;
+  }
+
+  .metricsRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metricCell:nth-child(3) {
+    border-left: 0;
+  }
+
+  .metricCell:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+}
