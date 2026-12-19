@@ -35,11 +35,15 @@ jobs:
         working-directory: web
     steps:
       - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
       - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: web/package-lock.json
+      - run: uv sync --locked
+        working-directory: backend
       - run: npm ci
+      - run: npm run api:check
       - run: npm run lint
       - run: npm run typecheck
