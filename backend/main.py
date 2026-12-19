@@ -1,7 +1,17 @@
 from fastapi import Depends, FastAPI
 from sqlalchemy import text
 
-from vivagrid import access, errors, settings
+from vivagrid import (
+    access,
+    csv_import,
+    demo,
+    errors,
+    my_page,
+    roster,
+    rounds,
+    settings,
+    timetables,
+)
 from vivagrid.database import Db
 
 settings.get()
@@ -14,7 +24,8 @@ app = FastAPI(
     dependencies=[Depends(access.same_origin)],
 )
 errors.install(app)
-app.include_router(access.router)
+for area in (access, rounds, roster, csv_import, timetables, my_page, demo):
+    app.include_router(area.router)
 
 
 @app.get("/api/health")

@@ -22,7 +22,7 @@ class Settings:
     gmail_app_password: str | None
 
 
-def _sqlalchemy_url(url: str) -> str:
+def sqlalchemy_url(url: str) -> str:
     _, rest = url.split("://", 1)
     return f"postgresql+psycopg://{rest}"
 
@@ -33,8 +33,8 @@ def get() -> Settings:
     if missing:
         raise SystemExit(f"Missing settings: {', '.join(missing)}")
     return Settings(
-        database_url=_sqlalchemy_url(os.environ["DATABASE_URL"]),
-        database_url_unpooled=_sqlalchemy_url(os.environ["DATABASE_URL_UNPOOLED"]),
+        database_url=sqlalchemy_url(os.environ["DATABASE_URL"]),
+        database_url_unpooled=sqlalchemy_url(os.environ["DATABASE_URL_UNPOOLED"]),
         secret_key=os.environ["SECRET_KEY"],
         coordinator_password_hash=os.environ["COORDINATOR_PASSWORD_HASH"],
         public_url=os.environ["PUBLIC_URL"].rstrip("/"),
