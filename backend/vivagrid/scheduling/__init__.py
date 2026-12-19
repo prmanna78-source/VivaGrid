@@ -1,6 +1,7 @@
 """Everything that decides where a viva goes. Plain data in and out: no database, no clock."""
 
 from vivagrid.scheduling.rules import check, compare, measure, options
+from vivagrid.scheduling.solver import arrange
 from vivagrid.scheduling.types import (
     Booking,
     BookingChange,
@@ -30,6 +31,7 @@ __all__ = [
     "Student",
     "Timetable",
     "Unscheduled",
+    "arrange",
     "check",
     "compare",
     "ist_day",
