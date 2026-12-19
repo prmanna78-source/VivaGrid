@@ -1,0 +1,398 @@
+.page {
+  min-height: 100vh;
+  background-color: var(--desk);
+  color: var(--ink);
+  padding: 16px 12px 48px;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background-color: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sheet);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.brand {
+  font-family: var(--font-data);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.roundName {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.section {
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.section:last-child {
+  border-bottom: 0;
+}
+
+.personName {
+  font-family: var(--font-data);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.sectionTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+
+.vivaCard {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.vivaCard:first-of-type {
+  padding-top: 0;
+}
+
+.vivaCard:last-of-type {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.vivaDay {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.vivaTime {
+  margin-top: 6px;
+  font-family: var(--font-data);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.vivaDetails {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 4px 12px;
+  font-size: 0.9375rem;
+}
+
+.detailLabel {
+  color: var(--ink-soft);
+}
+
+.detailValue {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.examinerDayGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.examinerDayGroup:last-child {
+  margin-bottom: 0;
+}
+
+.dayHeading {
+  font-family: var(--font-data);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.examinerBooking {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.examinerBooking:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.examinerBookingTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.examinerSlotTime {
+  font-family: var(--font-data);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.examinerRoom {
+  font-family: var(--font-data);
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.examinerMeta {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.actionsRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.touchButton {
+  min-height: 44px;
+  width: 100%;
+}
+
+.inlineAction {
+  margin-top: 8px;
+}
+
+.calendarNote {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.noticeList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.noticeItem {
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-cell);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.noticeItemUnread {
+  border-color: var(--ink);
+  background-color: var(--marker-wash);
+  box-shadow: inset 0 -2px 0 var(--marker);
+}
+
+.noticeHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.noticeBody {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  white-space: pre-line;
+  color: var(--ink);
+}
+
+.requestList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.requestItem {
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-cell);
+  font-size: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.requestTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.availabilityGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.availabilityDay {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.availabilityDayLabel {
+  font-family: var(--font-data);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.availabilityLegend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendSwatchOpen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--ink);
+  border-radius: var(--r-cell);
+  background-color: var(--ink);
+  color: var(--sheet);
+}
+
+.legendSwatchClosed {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-cell);
+  background-color: var(--sheet);
+}
+
+.slotGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 6px;
+}
+
+.slotButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-control);
+  background-color: var(--sheet);
+  color: var(--ink);
+  font-family: var(--font-data);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.slotButtonOpen {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--sheet);
+  font-weight: 600;
+}
+
+.slotButton:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.saveBar {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mutedText {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.dialogCopy {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+
+.dialogSlot {
+  font-family: var(--font-data);
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.stateBlock {
+  padding: 28px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stateTitle {
+  font-family: var(--font-data);
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.stateText {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.footerNote {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
